@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked Community Channel: a private community you host yourself</title>
+<meta name="description" content="An open-source, invite-only, private community you host yourself. No public pages, no direct messages.">
+<style>
+:root{--bg:#1d2033;--panel:#242842;--rail:#14162a;--input:#2d3254;--hover:#30365c;--ink:#e6e8ff;--mute:#9aa0cf;--line:#3a4070;--acc:#6e7bff;--acc2:#4f5ce0;--bad:#ff5a6a;--accink:#fff;--c:6px;color-scheme:dark;--bgpoly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='0,0 115,0 0,142' fill='%230f1225' stroke='%230f1225' stroke-width='.8'/%3E%3Cpolygon points='115,0 82,99 0,142' fill='%231b1e42' stroke='%231b1e42' stroke-width='.8'/%3E%3Cpolygon points='115,0 245,0 202,144' fill='%231c193e' stroke='%231c193e' stroke-width='.8'/%3E%3Cpolygon points='115,0 202,144 82,99' fill='%231b1e43' stroke='%231b1e43' stroke-width='.8'/%3E%3Cpolygon points='245,0 398,0 202,144' fill='%23122b2e' stroke='%23122b2e' stroke-width='.8'/%3E%3Cpolygon points='398,0 377,76 202,144' fill='%231e193e' stroke='%231e193e' stroke-width='.8'/%3E%3Cpolygon points='398,0 476,0 523,157' fill='%2317122d' stroke='%2317122d' stroke-width='.8'/%3E%3Cpolygon points='398,0 523,157 377,76' fill='%23132d2f' stroke='%23132d2f' stroke-width='.8'/%3E%3Cpolygon points='476,0 600,0 523,157' fill='%2311122b' stroke='%2311122b' stroke-width='.8'/%3E%3Cpolygon points='600,0 614,126 523,157' fill='%23141129' stroke='%23141129' stroke-width='.8'/%3E%3Cpolygon points='600,0 727,0 688,73' fill='%232b204e' stroke='%232b204e' stroke-width='.8'/%3E%3Cpolygon points='600,0 688,73 614,126' fill='%2320193d' stroke='%2320193d' stroke-width='.8'/%3E%3Cpolygon points='727,0 811,0 688,73' fill='%23100f24' stroke='%23100f24' stroke-width='.8'/%3E%3Cpolygon points='811,0 842,77 688,73' fill='%232a1f4e' stroke='%232a1f4e' stroke-width='.8'/%3E%3Cpolygon points='811,0 961,0 931,93' fill='%231a3c3f' stroke='%231a3c3f' stroke-width='.8'/%3E%3Cpolygon points='811,0 931,93 842,77' fill='%231c1432' stroke='%231c1432' stroke-width='.8'/%3E%3Cpolygon points='961,0 1091,0 931,93' fill='%231d183b' stroke='%231d183b' stroke-width='.8'/%3E%3Cpolygon points='1091,0 1037,113 931,93' fill='%232a1b44' stroke='%232a1b44' stroke-width='.8'/%3E%3Cpolygon points='1091,0 1200,0 1200,111' fill='%232f1f4b' stroke='%232f1f4b' stroke-width='.8'/%3E%3Cpolygon points='1091,0 1200,111 1037,113' fill='%232d1e4b' stroke='%232d1e4b' stroke-width='.8'/%3E%3Cpolygon points='0,142 82,99 121,245' fill='%231d1c46' stroke='%231d1c46' stroke-width='.8'/%3E%3Cpolygon points='0,142 121,245 0,263' fill='%231b193f' stroke='%231b193f' stroke-width='.8'/%3E%3Cpolygon points='82,99 202,144 121,245' fill='%231c193e' stroke='%231c193e' stroke-width='.8'/%3E%3Cpolygon points='202,144 239,247 121,245' fill='%2325204f' stroke='%2325204f' stroke-width='.8'/%3E%3Cpolygon points='202,144 377,76 356,213' fill='%231a1535' stroke='%231a1535' stroke-width='.8'/%3E%3Cpolygon points='202,144 356,213 239,247' fill='%231a1637' stroke='%231a1637' stroke-width='.8'/%3E%3Cpolygon points='377,76 523,157 356,213' fill='%231d1c44' stroke='%231d1c44' stroke-width='.8'/%3E%3Cpolygon points='523,157 525,277 356,213' fill='%23193b3e' stroke='%23193b3e' stroke-width='.8'/%3E%3Cpolygon points='523,157 614,126 631,251' fill='%231e1b42' stroke='%231e1b42' stroke-width='.8'/%3E%3Cpolygon points='523,157 631,251 525,277' fill='%23281f4c' stroke='%23281f4c' stroke-width='.8'/%3E%3Cpolygon points='614,126 688,73 631,251' fill='%23161431' stroke='%23161431' stroke-width='.8'/%3E%3Cpolygon points='688,73 703,209 631,251' fill='%2314112b' stroke='%2314112b' stroke-width='.8'/%3E%3Cpolygon points='688,73 842,77 820,195' fill='%231f1637' stroke='%231f1637' stroke-width='.8'/%3E%3Cpolygon points='688,73 820,195 703,209' fill='%23211a41' stroke='%23211a41' stroke-width='.8'/%3E%3Cpolygon points='842,77 931,93 820,195' fill='%23271d47' stroke='%23271d47' stroke-width='.8'/%3E%3Cpolygon points='931,93 984,224 820,195' fill='%23211534' stroke='%23211534' stroke-width='.8'/%3E%3Cpolygon points='931,93 1037,113 1111,223' fill='%2317112a' stroke='%2317112a' stroke-width='.8'/%3E%3Cpolygon points='931,93 1111,223 984,224' fill='%232e1d49' stroke='%232e1d49' stroke-width='.8'/%3E%3Cpolygon points='1037,113 1200,111 1111,223' fill='%23201330' stroke='%23201330' stroke-width='.8'/%3E%3Cpolygon points='1200,111 1200,273 1111,223' fill='%231c1330' stroke='%231c1330' stroke-width='.8'/%3E%3Cpolygon points='0,263 121,245 0,380' fill='%231c193f' stroke='%231c193f' stroke-width='.8'/%3E%3Cpolygon points='121,245 74,324 0,380' fill='%231f1d48' stroke='%231f1d48' stroke-width='.8'/%3E%3Cpolygon points='121,245 239,247 277,347' fill='%23121027' stroke='%23121027' stroke-width='.8'/%3E%3Cpolygon points='121,245 277,347 74,324' fill='%231e464a' stroke='%231e464a' stroke-width='.8'/%3E%3Cpolygon points='239,247 356,213 277,347' fill='%231b3f43' stroke='%231b3f43' stroke-width='.8'/%3E%3Cpolygon points='356,213 403,340 277,347' fill='%23211c46' stroke='%23211c46' stroke-width='.8'/%3E%3Cpolygon points='356,213 525,277 441,361' fill='%2311282a' stroke='%2311282a' stroke-width='.8'/%3E%3Cpolygon points='356,213 441,361 403,340' fill='%23201d48' stroke='%23201d48' stroke-width='.8'/%3E%3Cpolygon points='525,277 631,251 441,361' fill='%23120f26' stroke='%23120f26' stroke-width='.8'/%3E%3Cpolygon points='631,251 625,329 441,361' fill='%2321193f' stroke='%2321193f' stroke-width='.8'/%3E%3Cpolygon points='631,251 703,209 682,335' fill='%232f1f4d' stroke='%232f1f4d' stroke-width='.8'/%3E%3Cpolygon points='631,251 682,335 625,329' fill='%231d1738' stroke='%231d1738' stroke-width='.8'/%3E%3Cpolygon points='703,209 820,195 682,335' fill='%231c1738' stroke='%231c1738' stroke-width='.8'/%3E%3Cpolygon points='820,195 882,372 682,335' fill='%23191330' stroke='%23191330' stroke-width='.8'/%3E%3Cpolygon points='820,195 984,224 925,327' fill='%2325183a' stroke='%2325183a' stroke-width='.8'/%3E%3Cpolygon points='820,195 925,327 882,372' fill='%23221535' stroke='%23221535' stroke-width='.8'/%3E%3Cpolygon points='984,224 1111,223 925,327' fill='%231b1027' stroke='%231b1027' stroke-width='.8'/%3E%3Cpolygon points='1111,223 1043,310 925,327' fill='%231b1129' stroke='%231b1129' stroke-width='.8'/%3E%3Cpolygon points='1111,223 1200,273 1200,376' fill='%23311e4b' stroke='%23311e4b' stroke-width='.8'/%3E%3Cpolygon points='1111,223 1200,376 1043,310' fill='%23301e4a' stroke='%23301e4a' stroke-width='.8'/%3E%3Cpolygon points='0,380 74,324 125,462' fill='%231f1738' stroke='%231f1738' stroke-width='.8'/%3E%3Cpolygon points='0,380 125,462 0,438' fill='%231e1b43' stroke='%231e1b43' stroke-width='.8'/%3E%3Cpolygon points='74,324 277,347 125,462' fill='%23241b43' stroke='%23241b43' stroke-width='.8'/%3E%3Cpolygon points='277,347 211,487 125,462' fill='%232d204e' stroke='%232d204e' stroke-width='.8'/%3E%3Cpolygon points='277,347 403,340 326,479' fill='%23261c46' stroke='%23261c46' stroke-width='.8'/%3E%3Cpolygon points='277,347 326,479 211,487' fill='%232b1d49' stroke='%232b1d49' stroke-width='.8'/%3E%3Cpolygon points='403,340 441,361 326,479' fill='%231a1637' stroke='%231a1637' stroke-width='.8'/%3E%3Cpolygon points='441,361 445,459 326,479' fill='%23221739' stroke='%23221739' stroke-width='.8'/%3E%3Cpolygon points='441,361 625,329 573,446' fill='%231d4347' stroke='%231d4347' stroke-width='.8'/%3E%3Cpolygon points='441,361 573,446 445,459' fill='%231c4346' stroke='%231c4346' stroke-width='.8'/%3E%3Cpolygon points='625,329 682,335 573,446' fill='%23271c46' stroke='%23271c46' stroke-width='.8'/%3E%3Cpolygon points='682,335 762,493 573,446' fill='%231f173a' stroke='%231f173a' stroke-width='.8'/%3E%3Cpolygon points='682,335 882,372 822,500' fill='%232c1b42' stroke='%232c1b42' stroke-width='.8'/%3E%3Cpolygon points='682,335 822,500 762,493' fill='%232f1f4d' stroke='%232f1f4d' stroke-width='.8'/%3E%3Cpolygon points='882,372 925,327 822,500' fill='%2322183b' stroke='%2322183b' stroke-width='.8'/%3E%3Cpolygon points='925,327 933,457 822,500' fill='%232a1a3f' stroke='%232a1a3f' stroke-width='.8'/%3E%3Cpolygon points='925,327 1043,310 1112,479' fill='%232a183c' stroke='%232a183c' stroke-width='.8'/%3E%3Cpolygon points='925,327 1112,479 933,457' fill='%232e1d48' stroke='%232e1d48' stroke-width='.8'/%3E%3Cpolygon points='1043,310 1200,376 1112,479' fill='%232d1d49' stroke='%232d1d49' stroke-width='.8'/%3E%3Cpolygon points='1200,376 1200,431 1112,479' fill='%2329183d' stroke='%2329183d' stroke-width='.8'/%3E%3Cpolygon points='0,438 125,462 0,626' fill='%231e173a' stroke='%231e173a' stroke-width='.8'/%3E%3Cpolygon points='125,462 93,561 0,626' fill='%23231f4e' stroke='%23231f4e' stroke-width='.8'/%3E%3Cpolygon points='125,462 211,487 264,568' fill='%23251d47' stroke='%23251d47' stroke-width='.8'/%3E%3Cpolygon points='125,462 264,568 93,561' fill='%23241b42' stroke='%23241b42' stroke-width='.8'/%3E%3Cpolygon points='211,487 326,479 264,568' fill='%2318383b' stroke='%2318383b' stroke-width='.8'/%3E%3Cpolygon points='326,479 341,545 264,568' fill='%23301f4c' stroke='%23301f4c' stroke-width='.8'/%3E%3Cpolygon points='326,479 445,459 442,590' fill='%23181129' stroke='%23181129' stroke-width='.8'/%3E%3Cpolygon points='326,479 442,590 341,545' fill='%232f1e4b' stroke='%232f1e4b' stroke-width='.8'/%3E%3Cpolygon points='445,459 573,446 442,590' fill='%2319122c' stroke='%2319122c' stroke-width='.8'/%3E%3Cpolygon points='573,446 576,592 442,590' fill='%231c1129' stroke='%231c1129' stroke-width='.8'/%3E%3Cpolygon points='573,446 762,493 708,579' fill='%2318122c' stroke='%2318122c' stroke-width='.8'/%3E%3Cpolygon points='573,446 708,579 576,592' fill='%23201432' stroke='%23201432' stroke-width='.8'/%3E%3Cpolygon points='762,493 822,500 708,579' fill='%231b1028' stroke='%231b1028' stroke-width='.8'/%3E%3Cpolygon points='822,500 881,581 708,579' fill='%2322173a' stroke='%2322173a' stroke-width='.8'/%3E%3Cpolygon points='822,500 933,457 966,615' fill='%2324183b' stroke='%2324183b' stroke-width='.8'/%3E%3Cpolygon points='822,500 966,615 881,581' fill='%23221636' stroke='%23221636' stroke-width='.8'/%3E%3Cpolygon points='933,457 1112,479 966,615' fill='%231c122d' stroke='%231c122d' stroke-width='.8'/%3E%3Cpolygon points='1112,479 1051,552 966,615' fill='%2329183b' stroke='%2329183b' stroke-width='.8'/%3E%3Cpolygon points='1112,479 1200,431 1200,619' fill='%23351d49' stroke='%23351d49' stroke-width='.8'/%3E%3Cpolygon points='1112,479 1200,619 1051,552' fill='%23351d47' stroke='%23351d47' stroke-width='.8'/%3E%3Cpolygon points='0,626 93,561 148,700' fill='%231a1431' stroke='%231a1431' stroke-width='.8'/%3E%3Cpolygon points='0,626 148,700 0,700' fill='%2329204f' stroke='%2329204f' stroke-width='.8'/%3E%3Cpolygon points='93,561 264,568 148,700' fill='%2318132e' stroke='%2318132e' stroke-width='.8'/%3E%3Cpolygon points='264,568 217,700 148,700' fill='%23151028' stroke='%23151028' stroke-width='.8'/%3E%3Cpolygon points='264,568 341,545 331,700' fill='%23291c46' stroke='%23291c46' stroke-width='.8'/%3E%3Cpolygon points='264,568 331,700 217,700' fill='%23261a41' stroke='%23261a41' stroke-width='.8'/%3E%3Cpolygon points='341,545 442,590 331,700' fill='%23122a2c' stroke='%23122a2c' stroke-width='.8'/%3E%3Cpolygon points='442,590 501,700 331,700' fill='%23351f4e' stroke='%23351f4e' stroke-width='.8'/%3E%3Cpolygon points='442,590 576,592 640,700' fill='%232c1c45' stroke='%232c1c45' stroke-width='.8'/%3E%3Cpolygon points='442,590 640,700 501,700' fill='%231d122c' stroke='%231d122c' stroke-width='.8'/%3E%3Cpolygon points='576,592 708,579 640,700' fill='%23160f25' stroke='%23160f25' stroke-width='.8'/%3E%3Cpolygon points='708,579 692,700 640,700' fill='%2328183c' stroke='%2328183c' stroke-width='.8'/%3E%3Cpolygon points='708,579 881,581 881,700' fill='%231c122d' stroke='%231c122d' stroke-width='.8'/%3E%3Cpolygon points='708,579 881,700 692,700' fill='%23391f4c' stroke='%23391f4c' stroke-width='.8'/%3E%3Cpolygon points='881,581 966,615 881,700' fill='%23301f4d' stroke='%23301f4d' stroke-width='.8'/%3E%3Cpolygon points='966,615 994,700 881,700' fill='%23251432' stroke='%23251432' stroke-width='.8'/%3E%3Cpolygon points='966,615 1051,552 1089,700' fill='%23271636' stroke='%23271636' stroke-width='.8'/%3E%3Cpolygon points='966,615 1089,700 994,700' fill='%232a1b42' stroke='%232a1b42' stroke-width='.8'/%3E%3Cpolygon points='1051,552 1200,619 1089,700' fill='%23261637' stroke='%23261637' stroke-width='.8'/%3E%3Cpolygon points='1200,619 1200,700 1089,700' fill='%2320122c' stroke='%2320122c' stroke-width='.8'/%3E%3C/svg%3E");--banner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='0,0 46,0 0,28' fill='%2332a3ad' stroke='%2332a3ad' stroke-width='.8'/%3E%3Cpolygon points='46,0 41,60 0,28' fill='%233453b4' stroke='%233453b4' stroke-width='.8'/%3E%3Cpolygon points='46,0 93,0 90,58' fill='%233447b3' stroke='%233447b3' stroke-width='.8'/%3E%3Cpolygon points='46,0 90,58 41,60' fill='%23262a83' stroke='%23262a83' stroke-width='.8'/%3E%3Cpolygon points='93,0 138,0 90,58' fill='%233834b3' stroke='%233834b3' stroke-width='.8'/%3E%3Cpolygon points='138,0 115,43 90,58' fill='%2329308d' stroke='%2329308d' stroke-width='.8'/%3E%3Cpolygon points='138,0 185,0 163,46' fill='%2323277a' stroke='%2323277a' stroke-width='.8'/%3E%3Cpolygon points='138,0 163,46 115,43' fill='%23292276' stroke='%23292276' stroke-width='.8'/%3E%3Cpolygon points='185,0 222,0 163,46' fill='%2330288a' stroke='%2330288a' stroke-width='.8'/%3E%3Cpolygon points='222,0 216,28 163,46' fill='%2334288a' stroke='%2334288a' stroke-width='.8'/%3E%3Cpolygon points='222,0 270,0 247,37' fill='%2339237a' stroke='%2339237a' stroke-width='.8'/%3E%3Cpolygon points='222,0 247,37 216,28' fill='%233830a5' stroke='%233830a5' stroke-width='.8'/%3E%3Cpolygon points='270,0 300,0 247,37' fill='%234230a8' stroke='%234230a8' stroke-width='.8'/%3E%3Cpolygon points='300,0 300,59 247,37' fill='%233b2277' stroke='%233b2277' stroke-width='.8'/%3E%3Cpolygon points='0,28 41,60 51,90' fill='%23257a82' stroke='%23257a82' stroke-width='.8'/%3E%3Cpolygon points='0,28 51,90 0,90' fill='%233130a6' stroke='%233130a6' stroke-width='.8'/%3E%3Cpolygon points='41,60 90,58 51,90' fill='%2344288c' stroke='%2344288c' stroke-width='.8'/%3E%3Cpolygon points='90,58 74,90 51,90' fill='%234530a7' stroke='%234530a7' stroke-width='.8'/%3E%3Cpolygon points='90,58 115,43 138,90' fill='%23309ca5' stroke='%23309ca5' stroke-width='.8'/%3E%3Cpolygon points='90,58 138,90 74,90' fill='%233f2378' stroke='%233f2378' stroke-width='.8'/%3E%3Cpolygon points='115,43 163,46 138,90' fill='%233c288c' stroke='%233c288c' stroke-width='.8'/%3E%3Cpolygon points='163,46 159,90 138,90' fill='%2352288c' stroke='%2352288c' stroke-width='.8'/%3E%3Cpolygon points='163,46 216,28 218,90' fill='%234f288a' stroke='%234f288a' stroke-width='.8'/%3E%3Cpolygon points='163,46 218,90 159,90' fill='%233e237b' stroke='%233e237b' stroke-width='.8'/%3E%3Cpolygon points='216,28 247,37 218,90' fill='%237634b5' stroke='%237634b5' stroke-width='.8'/%3E%3Cpolygon points='247,37 244,90 218,90' fill='%236034b4' stroke='%236034b4' stroke-width='.8'/%3E%3Cpolygon points='247,37 300,59 300,90' fill='%23572685' stroke='%23572685' stroke-width='.8'/%3E%3Cpolygon points='247,37 300,90 244,90' fill='%236b2a93' stroke='%236b2a93' stroke-width='.8'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg) var(--bgpoly) center/cover fixed;color:var(--ink);font:15px/1.4 "gg sans","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,input,select,textarea,.card,.menu,.apanel,.badge,.bmain section{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.card,.apanel,.bmain section{--c:16px}.menu{--c:10px}.badge{--c:3px}
+input,select{width:100%;padding:.6rem .8rem;border:0;background:var(--input)}
+button{padding:.5rem .95rem;border:0;background:linear-gradient(135deg,#565b86 0 50%,#4a4f78 50% 100%);cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.p{background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);color:var(--accink)}
+button.d{background:linear-gradient(135deg,#5b2b45 0 50%,#4f2339 50% 100%);color:#ff8e9b}
+:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+.hide{display:none!important}
+.card{max-width:26rem;margin:8vh auto;padding:1.6rem;background:linear-gradient(160deg,#2a2f52 0 60%,#262a49 60% 100%);display:grid;gap:.7rem}
+.card h1{margin:0;font-size:1.5rem}.card p{margin:0;color:var(--mute)}
+.card .warn{border:1px solid var(--bad);padding:.5rem .7rem;font-size:.9rem;margin:0;color:var(--ink)}
+details summary{cursor:pointer;color:var(--acc)}
+.err{color:var(--bad);min-height:1.2em;font-size:.9rem}
+
+[hidden]{display:none!important}
+a{color:var(--acc)}
+.logo{width:3rem;height:3rem;display:grid;place-items:center;font-weight:700;font-size:1.25rem;color:#fff;flex:none;background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.hero{display:flex;align-items:center;gap:1rem;padding:1.6rem max(1rem,calc((100% - 46rem)/2)) 3.2rem;background:var(--banner) center/cover;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);text-shadow:0 1px 4px #000c}
+.hero h1{margin:0;font-size:1.5rem}.hero p{margin:.15rem 0 0;color:#e6e8ff}
+main{max-width:46rem;margin:-1.2rem auto 0;padding:0 1rem 3rem;display:grid;gap:1rem;counter-reset:step}
+main>h1{margin:1.8rem 0 0;font-size:1.3rem}
+main p,main ol{margin:0;color:var(--mute)}main ol{padding-left:1.2rem}main b{color:var(--ink)}
+section{--c:16px;background:linear-gradient(160deg,#2a2f52 0 60%,#262a49 60% 100%);padding:1.2rem;display:grid;gap:.7rem;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+section h2{margin:0;font-size:1.1rem;display:flex;align-items:center}
+section.step h2::before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;width:2rem;height:2rem;margin-right:.7rem;flex:none;background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);color:#fff;font-size:.9rem;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+textarea{height:9rem;font:13px/1.4 ui-monospace,Menlo,monospace}
+.stack{display:grid;gap:.7rem}
+label.ed{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;cursor:pointer;color:var(--mute);background:var(--input);--c:10px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+label.ed:has(input:checked){background:linear-gradient(135deg,#3d4686 0 50%,#343c74 50% 100%);color:var(--ink)}
+label.ed input{width:auto;margin-top:.35rem}label.ed b{color:var(--ink)}
+.tag{display:inline-block;margin-left:.5rem;padding:0 .5rem;font-size:.65rem;background:var(--acc);color:#fff;text-transform:uppercase;letter-spacing:.04em;vertical-align:middle}
+.notice{border:1px solid var(--acc);padding:.8rem 1rem;color:var(--ink)}
+label.ack{display:flex;gap:.6rem;align-items:flex-start;color:var(--ink)}label.ack input{width:auto;margin-top:.3rem}
+a.btn{display:inline-block;padding:.65rem 1rem;color:#fff;text-decoration:none;text-align:center;background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+#b{width:100%;padding:.85rem}
+input[type=radio],input[type=checkbox]{clip-path:none;accent-color:var(--acc)}
+</style>
+<style>
+.hero.big{padding-top:2.4rem;padding-bottom:4.2rem}.hero.big h1{font-size:2rem}.hero.big p{font-size:1.05rem;max-width:34rem}
+main.intro{max-width:50rem}
+main.intro h2{font-size:1.25rem}
+main.intro section::before{content:none}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+a.btn.big{padding:.9rem 1.6rem;font-size:1.05rem}
+a.btn.alt{background:linear-gradient(135deg,#565b86 0 50%,#4a4f78 50% 100%)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.mini{background:var(--input);padding:.9rem 1rem;display:grid;gap:.4rem;--c:10px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.mini h3{margin:0;font-size:1rem;color:var(--ink)}.mini p,.mini ul{margin:0;color:var(--mute)}
+main.intro ul{margin:0;padding-left:1.2rem;color:var(--mute);display:grid;gap:.35rem}main.intro li b{color:var(--ink)}
+table.cmp{width:100%;border-collapse:collapse;color:var(--mute);font-size:.92rem}table.cmp th,table.cmp td{text-align:left;padding:.45rem .5rem;border-top:1px solid var(--line);vertical-align:top}table.cmp th{color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:.7rem}
+.steps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:2rem;height:2rem;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+details.faq{background:var(--input);padding:.7rem 1rem;color:var(--mute)}details.faq summary{color:var(--ink);cursor:pointer}details.faq p{margin:.5rem 0 0}
+.warnbox{border:1px solid var(--bad);padding:.8rem 1rem;color:var(--ink)}
+footer{max-width:50rem;margin:0 auto;padding:0 1rem 3rem;color:var(--mute);font-size:.9rem}
+</style>
+</head><body>
+<header class="hero big"><div class="logo">L</div><div><h1>Locked Community Channel</h1><p>A private community you host yourself. Invite-only, nothing public, no one can DM anyone, and you own every message.</p></div></header>
+<main class="intro">
+<section>
+<div class="cta"><a class="btn big" href="builder.html">Open the builder</a><a class="btn big alt" href="#how">How it works</a></div>
+<p>The builder runs entirely in your browser. You answer a few questions, download a small set of files, and put them on your own hosting. There is no account to create here and nothing is sent to us.</p>
+</section>
+
+<section class="warnbox"><h2>Test release</h2>
+<p>This project is open source and is being tested by early users. It has <b>not been independently security-audited</b>, and parts of it have not yet been tried in real-world conditions (the list is further down). Please try it, break it, and tell us what you find, but do not rely on it for anything where a leak would put someone at risk.</p></section>
+
+<section><h2>What it is</h2>
+<p>Locked Community Channel lets you run a small, private community, a bit like a Discord server with the public parts and the member-to-member chat removed. It exists because messages on some chat platforms can end up public or indexed by search engines. Here, every page sits behind a login, so there is nothing for a search engine to read.</p>
+<div class="grid2">
+<div class="mini"><h3>Invite-only</h3><p>People join with an invite code you create. Each code works 1 to 100 times and carries a reference label so you can see whose code it was.</p></div>
+<div class="mini"><h3>Channels you control</h3><p>Each channel is either <b>read-only</b> (only you and your moderators post) or <b>members can post</b>. You can switch it at any time.</p></div>
+<div class="mini"><h3>No direct messages</h3><p>Members cannot message each other. To reach staff, a member opens a <b>support ticket</b> (one open ticket at a time). Tickets are mandatory in every community.</p></div>
+<div class="mini"><h3>You own the data</h3><p>Messages live in a database you provide: your own Supabase project, or a file on your own server. Nothing is stored on this website.</p></div>
+</div></section>
+
+<section id="how"><h2>How it works</h2>
+<ol class="steps">
+<li><span><b>Open the builder and pick an edition.</b> Standard (a static website plus a free database) or Lite (a tiny program that works with JavaScript turned off).</span></li>
+<li><span><b>Create your admin login.</b> You choose the username and password. For Standard they go into a SQL script you run in your own database; for Lite only a scrambled version of the password is saved.</span></li>
+<li><span><b>Download your files.</b> The builder makes them in your browser and gives you a zip.</span></li>
+<li><span><b>Put it online.</b> Standard: upload to GitHub Pages or any static host and run the SQL once. Lite: run <code>python3 lcc_lite.py</code> on a computer or server you control.</span></li>
+<li><span><b>Open your admin page</b> (at a path you choose, nothing links to it), add channels, make invite codes and share them.</span></li>
+<li><span><b>Members join</b> with an invite code, a username and a password. They read channels, post where allowed, and use Support to contact staff.</span></li>
+</ol></section>
+
+<section><h2>Two editions</h2>
+<table class="cmp"><tr><th></th><th>Standard</th><th>Lite</th></tr>
+<tr><th>Needs JavaScript</th><td>Yes</td><td>No. Works with JavaScript off</td></tr>
+<tr><th>You run</th><td>Nothing. A static site plus a Supabase project</td><td>One Python file (standard library, nothing to install) on your own computer or server</td></tr>
+<tr><th>Data stored in</th><td>Your Supabase (Postgres) project</td><td>A single SQLite file next to the program</td></tr>
+<tr><th>New messages</th><td>Appear live</td><td>Appear when you reload or post</td></tr>
+<tr><th>Outside requests</th><td>Loads one script (the Supabase library) from a CDN</td><td>None, apart from pictures staff deliberately embed</td></tr>
+<tr><th>Good for</th><td>The easiest start, free hosting</td><td>Privacy-focused browsers and networks, full control of the server</td></tr></table>
+<p>Lite is meant to be used with JavaScript switched off in the browser, and the builder asks you to confirm that before you build it. It can be offered on an onion address, but that has not been tested yet.</p></section>
+
+<section><h2>Who can do what</h2>
+<table class="cmp"><tr><th></th><th>Member</th><th>Moderator</th><th>Admin</th></tr>
+<tr><th>Read channels</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>Post in read-only channels</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>Post in members-can-post channels</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>Open a support ticket</th><td>Yes (1 open)</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>Answer tickets</th><td>No</td><td>Only with ticket access, or a ticket handed to them</td><td>All</td></tr>
+<tr><th>Hand a ticket to a moderator</th><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><th>Channels, invite codes, moderators, bans</th><td>No</td><td>No</td><td>Yes</td></tr></table>
+<p>Admins and moderators can also show a picture in a post with a short <code>&lt;img&gt;</code> tag (see "Pictures in posts" below).</p></section>
+
+<section><h2>How it stays private</h2>
+<ul>
+<li><b>Nothing is public.</b> Channels, member lists and tickets are only served to logged-in members.</li>
+<li><b>No central service.</b> We run no server that your community talks to. The builder is a web page that works on your computer.</li>
+<li><b>No email, no phone number.</b> A member is a username, a password and the invite code they were given.</li>
+<li><b>No member-to-member messages</b> to leak or moderate.</li>
+<li><b>Lite specifics:</b> no JavaScript, no analytics, no access logs written by the server, no referrer sent, and pages are not cached.</li>
+</ul>
+<p><b>What it does not do:</b> messages are <b>not end-to-end encrypted</b>. The admin, and anyone who controls your hosting or database, can read every channel and every ticket. Choose a host you trust and tell your members that tickets are visible to staff. Your host can still see connection details such as IP addresses unless you use Tor or a VPN, and the Lite database file is not encrypted on disk (use disk encryption).</p></section>
+
+<section><h2>How it is secured</h2>
+<ul>
+<li><b>Rules live in the database (Standard).</b> Who can read, post and see tickets is enforced by Row Level Security in Postgres, not by the web page, so editing the page in developer tools gives no extra access.</li>
+<li><b>Careful password handling (Lite).</b> Passwords are stored with PBKDF2-SHA256 at 600,000 iterations and a random salt. Login attempts are throttled per username (5 failures, then a 5-minute lock).</li>
+<li><b>Safe sessions (Lite).</b> Random tokens stored only as hashes, 7-day expiry, HttpOnly SameSite=Strict cookies, and a CSRF token on every form.</li>
+<li><b>Strict browser rules (Lite).</b> A content security policy that allows no scripts, all output escaped, all database queries parameterised.</li>
+<li><b>Invite codes</b> are 8 random characters, and their use count is updated atomically so a code cannot be over-used.</li>
+<li><b>Only the public key.</b> The Standard builder rejects secret Supabase keys; only the public key ever goes in the site.</li>
+</ul></section>
+
+<section><h2>Pictures in posts</h2>
+<p>An admin or moderator can show a picture by typing <code>&lt;img src="https://example.com/cat.png" alt="a cat"&gt;</code> in a post. The address must start with <code>https://</code>. Members' posts, and any other HTML, always appear as plain text and never run. Because each reader's browser fetches the picture straight from the site that hosts it, that site can see the reader's IP address, so host pictures somewhere you trust. The builder has a box to switch pictures off completely.</p></section>
+
+<section><h2>Why open source does not make it weaker</h2>
+<p>The things that must stay secret are passwords, session tokens and your database credentials. None of those are in the code. Publishing the code lets anyone check the rules and look for mistakes instead of trusting a promise, and the Lite server is a single file of under a thousand lines that you can read in an afternoon. The repository also includes a test suite you can run yourself.</p></section>
+
+<section><h2>Honest limits</h2>
+<ul>
+<li>Not independently audited.</li>
+<li>The Standard database script has been tested against a simulated backend, <b>not yet against a live Supabase project</b>. Try it on a throwaway project first.</li>
+<li>Tor Browser and onion-service use, HTTPS behind a reverse proxy, and older Python versions are untested.</li>
+<li>The Standard site loads the Supabase library from a CDN without an integrity hash, and the builder loads a zip library from a CDN. Self-host these if you need stricter setups.</li>
+<li>There is no password reset and no two-factor sign-in. A forgotten password means the admin removes the member and issues a new invite.</li>
+<li>Locking out a username after failed logins can be abused by someone who knows that username, and the counter resets when the Lite server restarts.</li>
+<li>Lite is a single-process server meant for small communities.</li>
+</ul></section>
+
+<section><h2>Questions</h2>
+<details class="faq"><summary>Can Google or anyone else read my channels?</summary><p>Not without logging in. Pages show only a login form to visitors, and the Standard edition also ships a robots.txt asking crawlers to stay away. The people who can read your messages are your members, you, and whoever hosts your database or server.</p></details>
+<details class="faq"><summary>Can members talk to each other?</summary><p>Only in channels you mark "members can post". There are no private messages. Make every channel read-only if you want announcements only.</p></details>
+<details class="faq"><summary>How do members contact the admin?</summary><p>Through a support ticket. Each member can have one open ticket at a time. The admin, moderators with ticket access, and a moderator a ticket has been handed to can see and answer it.</p></details>
+<details class="faq"><summary>What does it cost?</summary><p>The software is free. Standard needs a static host (GitHub Pages is free) and a Supabase project (Supabase has offered a free plan; check their current limits). Lite needs a computer or server that can run Python.</p></details>
+<details class="faq"><summary>What if I lose my admin password?</summary><p>For Lite, run <code>python3 lcc_lite.py create-admin</code> on the server to make another admin. For Standard, you have access to the database, so you can run the setup script again on a fresh project, or reset the account in your Supabase dashboard.</p></details>
+<details class="faq"><summary>Can I move to a different host later?</summary><p>Your data is yours: a Postgres database or a SQLite file. You can export it and rebuild. There is no import tool yet.</p></details>
+<details class="faq"><summary>Is there a live demo?</summary><p>No. Build your own and try it, that is the best test.</p></details>
+</section>
+
+<section><h2>Help us test it</h2>
+<p>The most useful things to try:</p>
+<ul>
+<li>Build both editions and follow the steps exactly. Tell us anywhere the instructions were unclear or a menu name had changed.</li>
+<li>Run the Standard setup on a fresh, throwaway Supabase project and check that members cannot read other members' tickets or post in read-only channels.</li>
+<li>Try joining with a used-up, wrong and capitalised invite code.</li>
+<li>Try Lite with JavaScript off, behind HTTPS, and (if you know how) over Tor.</li>
+<li>Try to read or post something you should not be able to. If you succeed, that is a bug we want to hear about, privately if it is a security problem.</li>
+</ul>
+<div class="cta"><a class="btn big" href="builder.html">Open the builder</a></div>
+</section>
+</main>
+<footer>Locked Community Channel &middot; open source (MIT licence) &middot; see README.md in the repository for the full technical detail.</footer>
+</body></html>

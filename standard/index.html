@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Locked Community Channel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#1d2033;--panel:#242842;--rail:#14162a;--input:#2d3254;--hover:#30365c;--ink:#e6e8ff;--mute:#9aa0cf;--line:#3a4070;--acc:#6e7bff;--acc2:#4f5ce0;--bad:#ff5a6a;--accink:#fff;--c:6px;color-scheme:dark;--bgpoly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='0,0 115,0 0,142' fill='%230f1225' stroke='%230f1225' stroke-width='.8'/%3E%3Cpolygon points='115,0 82,99 0,142' fill='%231b1e42' stroke='%231b1e42' stroke-width='.8'/%3E%3Cpolygon points='115,0 245,0 202,144' fill='%231c193e' stroke='%231c193e' stroke-width='.8'/%3E%3Cpolygon points='115,0 202,144 82,99' fill='%231b1e43' stroke='%231b1e43' stroke-width='.8'/%3E%3Cpolygon points='245,0 398,0 202,144' fill='%23122b2e' stroke='%23122b2e' stroke-width='.8'/%3E%3Cpolygon points='398,0 377,76 202,144' fill='%231e193e' stroke='%231e193e' stroke-width='.8'/%3E%3Cpolygon points='398,0 476,0 523,157' fill='%2317122d' stroke='%2317122d' stroke-width='.8'/%3E%3Cpolygon points='398,0 523,157 377,76' fill='%23132d2f' stroke='%23132d2f' stroke-width='.8'/%3E%3Cpolygon points='476,0 600,0 523,157' fill='%2311122b' stroke='%2311122b' stroke-width='.8'/%3E%3Cpolygon points='600,0 614,126 523,157' fill='%23141129' stroke='%23141129' stroke-width='.8'/%3E%3Cpolygon points='600,0 727,0 688,73' fill='%232b204e' stroke='%232b204e' stroke-width='.8'/%3E%3Cpolygon points='600,0 688,73 614,126' fill='%2320193d' stroke='%2320193d' stroke-width='.8'/%3E%3Cpolygon points='727,0 811,0 688,73' fill='%23100f24' stroke='%23100f24' stroke-width='.8'/%3E%3Cpolygon points='811,0 842,77 688,73' fill='%232a1f4e' stroke='%232a1f4e' stroke-width='.8'/%3E%3Cpolygon points='811,0 961,0 931,93' fill='%231a3c3f' stroke='%231a3c3f' stroke-width='.8'/%3E%3Cpolygon points='811,0 931,93 842,77' fill='%231c1432' stroke='%231c1432' stroke-width='.8'/%3E%3Cpolygon points='961,0 1091,0 931,93' fill='%231d183b' stroke='%231d183b' stroke-width='.8'/%3E%3Cpolygon points='1091,0 1037,113 931,93' fill='%232a1b44' stroke='%232a1b44' stroke-width='.8'/%3E%3Cpolygon points='1091,0 1200,0 1200,111' fill='%232f1f4b' stroke='%232f1f4b' stroke-width='.8'/%3E%3Cpolygon points='1091,0 1200,111 1037,113' fill='%232d1e4b' stroke='%232d1e4b' stroke-width='.8'/%3E%3Cpolygon points='0,142 82,99 121,245' fill='%231d1c46' stroke='%231d1c46' stroke-width='.8'/%3E%3Cpolygon points='0,142 121,245 0,263' fill='%231b193f' stroke='%231b193f' stroke-width='.8'/%3E%3Cpolygon points='82,99 202,144 121,245' fill='%231c193e' stroke='%231c193e' stroke-width='.8'/%3E%3Cpolygon points='202,144 239,247 121,245' fill='%2325204f' stroke='%2325204f' stroke-width='.8'/%3E%3Cpolygon points='202,144 377,76 356,213' fill='%231a1535' stroke='%231a1535' stroke-width='.8'/%3E%3Cpolygon points='202,144 356,213 239,247' fill='%231a1637' stroke='%231a1637' stroke-width='.8'/%3E%3Cpolygon points='377,76 523,157 356,213' fill='%231d1c44' stroke='%231d1c44' stroke-width='.8'/%3E%3Cpolygon points='523,157 525,277 356,213' fill='%23193b3e' stroke='%23193b3e' stroke-width='.8'/%3E%3Cpolygon points='523,157 614,126 631,251' fill='%231e1b42' stroke='%231e1b42' stroke-width='.8'/%3E%3Cpolygon points='523,157 631,251 525,277' fill='%23281f4c' stroke='%23281f4c' stroke-width='.8'/%3E%3Cpolygon points='614,126 688,73 631,251' fill='%23161431' stroke='%23161431' stroke-width='.8'/%3E%3Cpolygon points='688,73 703,209 631,251' fill='%2314112b' stroke='%2314112b' stroke-width='.8'/%3E%3Cpolygon points='688,73 842,77 820,195' fill='%231f1637' stroke='%231f1637' stroke-width='.8'/%3E%3Cpolygon points='688,73 820,195 703,209' fill='%23211a41' stroke='%23211a41' stroke-width='.8'/%3E%3Cpolygon points='842,77 931,93 820,195' fill='%23271d47' stroke='%23271d47' stroke-width='.8'/%3E%3Cpolygon points='931,93 984,224 820,195' fill='%23211534' stroke='%23211534' stroke-width='.8'/%3E%3Cpolygon points='931,93 1037,113 1111,223' fill='%2317112a' stroke='%2317112a' stroke-width='.8'/%3E%3Cpolygon points='931,93 1111,223 984,224' fill='%232e1d49' stroke='%232e1d49' stroke-width='.8'/%3E%3Cpolygon points='1037,113 1200,111 1111,223' fill='%23201330' stroke='%23201330' stroke-width='.8'/%3E%3Cpolygon points='1200,111 1200,273 1111,223' fill='%231c1330' stroke='%231c1330' stroke-width='.8'/%3E%3Cpolygon points='0,263 121,245 0,380' fill='%231c193f' stroke='%231c193f' stroke-width='.8'/%3E%3Cpolygon points='121,245 74,324 0,380' fill='%231f1d48' stroke='%231f1d48' stroke-width='.8'/%3E%3Cpolygon points='121,245 239,247 277,347' fill='%23121027' stroke='%23121027' stroke-width='.8'/%3E%3Cpolygon points='121,245 277,347 74,324' fill='%231e464a' stroke='%231e464a' stroke-width='.8'/%3E%3Cpolygon points='239,247 356,213 277,347' fill='%231b3f43' stroke='%231b3f43' stroke-width='.8'/%3E%3Cpolygon points='356,213 403,340 277,347' fill='%23211c46' stroke='%23211c46' stroke-width='.8'/%3E%3Cpolygon points='356,213 525,277 441,361' fill='%2311282a' stroke='%2311282a' stroke-width='.8'/%3E%3Cpolygon points='356,213 441,361 403,340' fill='%23201d48' stroke='%23201d48' stroke-width='.8'/%3E%3Cpolygon points='525,277 631,251 441,361' fill='%23120f26' stroke='%23120f26' stroke-width='.8'/%3E%3Cpolygon points='631,251 625,329 441,361' fill='%2321193f' stroke='%2321193f' stroke-width='.8'/%3E%3Cpolygon points='631,251 703,209 682,335' fill='%232f1f4d' stroke='%232f1f4d' stroke-width='.8'/%3E%3Cpolygon points='631,251 682,335 625,329' fill='%231d1738' stroke='%231d1738' stroke-width='.8'/%3E%3Cpolygon points='703,209 820,195 682,335' fill='%231c1738' stroke='%231c1738' stroke-width='.8'/%3E%3Cpolygon points='820,195 882,372 682,335' fill='%23191330' stroke='%23191330' stroke-width='.8'/%3E%3Cpolygon points='820,195 984,224 925,327' fill='%2325183a' stroke='%2325183a' stroke-width='.8'/%3E%3Cpolygon points='820,195 925,327 882,372' fill='%23221535' stroke='%23221535' stroke-width='.8'/%3E%3Cpolygon points='984,224 1111,223 925,327' fill='%231b1027' stroke='%231b1027' stroke-width='.8'/%3E%3Cpolygon points='1111,223 1043,310 925,327' fill='%231b1129' stroke='%231b1129' stroke-width='.8'/%3E%3Cpolygon points='1111,223 1200,273 1200,376' fill='%23311e4b' stroke='%23311e4b' stroke-width='.8'/%3E%3Cpolygon points='1111,223 1200,376 1043,310' fill='%23301e4a' stroke='%23301e4a' stroke-width='.8'/%3E%3Cpolygon points='0,380 74,324 125,462' fill='%231f1738' stroke='%231f1738' stroke-width='.8'/%3E%3Cpolygon points='0,380 125,462 0,438' fill='%231e1b43' stroke='%231e1b43' stroke-width='.8'/%3E%3Cpolygon points='74,324 277,347 125,462' fill='%23241b43' stroke='%23241b43' stroke-width='.8'/%3E%3Cpolygon points='277,347 211,487 125,462' fill='%232d204e' stroke='%232d204e' stroke-width='.8'/%3E%3Cpolygon points='277,347 403,340 326,479' fill='%23261c46' stroke='%23261c46' stroke-width='.8'/%3E%3Cpolygon points='277,347 326,479 211,487' fill='%232b1d49' stroke='%232b1d49' stroke-width='.8'/%3E%3Cpolygon points='403,340 441,361 326,479' fill='%231a1637' stroke='%231a1637' stroke-width='.8'/%3E%3Cpolygon points='441,361 445,459 326,479' fill='%23221739' stroke='%23221739' stroke-width='.8'/%3E%3Cpolygon points='441,361 625,329 573,446' fill='%231d4347' stroke='%231d4347' stroke-width='.8'/%3E%3Cpolygon points='441,361 573,446 445,459' fill='%231c4346' stroke='%231c4346' stroke-width='.8'/%3E%3Cpolygon points='625,329 682,335 573,446' fill='%23271c46' stroke='%23271c46' stroke-width='.8'/%3E%3Cpolygon points='682,335 762,493 573,446' fill='%231f173a' stroke='%231f173a' stroke-width='.8'/%3E%3Cpolygon points='682,335 882,372 822,500' fill='%232c1b42' stroke='%232c1b42' stroke-width='.8'/%3E%3Cpolygon points='682,335 822,500 762,493' fill='%232f1f4d' stroke='%232f1f4d' stroke-width='.8'/%3E%3Cpolygon points='882,372 925,327 822,500' fill='%2322183b' stroke='%2322183b' stroke-width='.8'/%3E%3Cpolygon points='925,327 933,457 822,500' fill='%232a1a3f' stroke='%232a1a3f' stroke-width='.8'/%3E%3Cpolygon points='925,327 1043,310 1112,479' fill='%232a183c' stroke='%232a183c' stroke-width='.8'/%3E%3Cpolygon points='925,327 1112,479 933,457' fill='%232e1d48' stroke='%232e1d48' stroke-width='.8'/%3E%3Cpolygon points='1043,310 1200,376 1112,479' fill='%232d1d49' stroke='%232d1d49' stroke-width='.8'/%3E%3Cpolygon points='1200,376 1200,431 1112,479' fill='%2329183d' stroke='%2329183d' stroke-width='.8'/%3E%3Cpolygon points='0,438 125,462 0,626' fill='%231e173a' stroke='%231e173a' stroke-width='.8'/%3E%3Cpolygon points='125,462 93,561 0,626' fill='%23231f4e' stroke='%23231f4e' stroke-width='.8'/%3E%3Cpolygon points='125,462 211,487 264,568' fill='%23251d47' stroke='%23251d47' stroke-width='.8'/%3E%3Cpolygon points='125,462 264,568 93,561' fill='%23241b42' stroke='%23241b42' stroke-width='.8'/%3E%3Cpolygon points='211,487 326,479 264,568' fill='%2318383b' stroke='%2318383b' stroke-width='.8'/%3E%3Cpolygon points='326,479 341,545 264,568' fill='%23301f4c' stroke='%23301f4c' stroke-width='.8'/%3E%3Cpolygon points='326,479 445,459 442,590' fill='%23181129' stroke='%23181129' stroke-width='.8'/%3E%3Cpolygon points='326,479 442,590 341,545' fill='%232f1e4b' stroke='%232f1e4b' stroke-width='.8'/%3E%3Cpolygon points='445,459 573,446 442,590' fill='%2319122c' stroke='%2319122c' stroke-width='.8'/%3E%3Cpolygon points='573,446 576,592 442,590' fill='%231c1129' stroke='%231c1129' stroke-width='.8'/%3E%3Cpolygon points='573,446 762,493 708,579' fill='%2318122c' stroke='%2318122c' stroke-width='.8'/%3E%3Cpolygon points='573,446 708,579 576,592' fill='%23201432' stroke='%23201432' stroke-width='.8'/%3E%3Cpolygon points='762,493 822,500 708,579' fill='%231b1028' stroke='%231b1028' stroke-width='.8'/%3E%3Cpolygon points='822,500 881,581 708,579' fill='%2322173a' stroke='%2322173a' stroke-width='.8'/%3E%3Cpolygon points='822,500 933,457 966,615' fill='%2324183b' stroke='%2324183b' stroke-width='.8'/%3E%3Cpolygon points='822,500 966,615 881,581' fill='%23221636' stroke='%23221636' stroke-width='.8'/%3E%3Cpolygon points='933,457 1112,479 966,615' fill='%231c122d' stroke='%231c122d' stroke-width='.8'/%3E%3Cpolygon points='1112,479 1051,552 966,615' fill='%2329183b' stroke='%2329183b' stroke-width='.8'/%3E%3Cpolygon points='1112,479 1200,431 1200,619' fill='%23351d49' stroke='%23351d49' stroke-width='.8'/%3E%3Cpolygon points='1112,479 1200,619 1051,552' fill='%23351d47' stroke='%23351d47' stroke-width='.8'/%3E%3Cpolygon points='0,626 93,561 148,700' fill='%231a1431' stroke='%231a1431' stroke-width='.8'/%3E%3Cpolygon points='0,626 148,700 0,700' fill='%2329204f' stroke='%2329204f' stroke-width='.8'/%3E%3Cpolygon points='93,561 264,568 148,700' fill='%2318132e' stroke='%2318132e' stroke-width='.8'/%3E%3Cpolygon points='264,568 217,700 148,700' fill='%23151028' stroke='%23151028' stroke-width='.8'/%3E%3Cpolygon points='264,568 341,545 331,700' fill='%23291c46' stroke='%23291c46' stroke-width='.8'/%3E%3Cpolygon points='264,568 331,700 217,700' fill='%23261a41' stroke='%23261a41' stroke-width='.8'/%3E%3Cpolygon points='341,545 442,590 331,700' fill='%23122a2c' stroke='%23122a2c' stroke-width='.8'/%3E%3Cpolygon points='442,590 501,700 331,700' fill='%23351f4e' stroke='%23351f4e' stroke-width='.8'/%3E%3Cpolygon points='442,590 576,592 640,700' fill='%232c1c45' stroke='%232c1c45' stroke-width='.8'/%3E%3Cpolygon points='442,590 640,700 501,700' fill='%231d122c' stroke='%231d122c' stroke-width='.8'/%3E%3Cpolygon points='576,592 708,579 640,700' fill='%23160f25' stroke='%23160f25' stroke-width='.8'/%3E%3Cpolygon points='708,579 692,700 640,700' fill='%2328183c' stroke='%2328183c' stroke-width='.8'/%3E%3Cpolygon points='708,579 881,581 881,700' fill='%231c122d' stroke='%231c122d' stroke-width='.8'/%3E%3Cpolygon points='708,579 881,700 692,700' fill='%23391f4c' stroke='%23391f4c' stroke-width='.8'/%3E%3Cpolygon points='881,581 966,615 881,700' fill='%23301f4d' stroke='%23301f4d' stroke-width='.8'/%3E%3Cpolygon points='966,615 994,700 881,700' fill='%23251432' stroke='%23251432' stroke-width='.8'/%3E%3Cpolygon points='966,615 1051,552 1089,700' fill='%23271636' stroke='%23271636' stroke-width='.8'/%3E%3Cpolygon points='966,615 1089,700 994,700' fill='%232a1b42' stroke='%232a1b42' stroke-width='.8'/%3E%3Cpolygon points='1051,552 1200,619 1089,700' fill='%23261637' stroke='%23261637' stroke-width='.8'/%3E%3Cpolygon points='1200,619 1200,700 1089,700' fill='%2320122c' stroke='%2320122c' stroke-width='.8'/%3E%3C/svg%3E");--banner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='0,0 46,0 0,28' fill='%2332a3ad' stroke='%2332a3ad' stroke-width='.8'/%3E%3Cpolygon points='46,0 41,60 0,28' fill='%233453b4' stroke='%233453b4' stroke-width='.8'/%3E%3Cpolygon points='46,0 93,0 90,58' fill='%233447b3' stroke='%233447b3' stroke-width='.8'/%3E%3Cpolygon points='46,0 90,58 41,60' fill='%23262a83' stroke='%23262a83' stroke-width='.8'/%3E%3Cpolygon points='93,0 138,0 90,58' fill='%233834b3' stroke='%233834b3' stroke-width='.8'/%3E%3Cpolygon points='138,0 115,43 90,58' fill='%2329308d' stroke='%2329308d' stroke-width='.8'/%3E%3Cpolygon points='138,0 185,0 163,46' fill='%2323277a' stroke='%2323277a' stroke-width='.8'/%3E%3Cpolygon points='138,0 163,46 115,43' fill='%23292276' stroke='%23292276' stroke-width='.8'/%3E%3Cpolygon points='185,0 222,0 163,46' fill='%2330288a' stroke='%2330288a' stroke-width='.8'/%3E%3Cpolygon points='222,0 216,28 163,46' fill='%2334288a' stroke='%2334288a' stroke-width='.8'/%3E%3Cpolygon points='222,0 270,0 247,37' fill='%2339237a' stroke='%2339237a' stroke-width='.8'/%3E%3Cpolygon points='222,0 247,37 216,28' fill='%233830a5' stroke='%233830a5' stroke-width='.8'/%3E%3Cpolygon points='270,0 300,0 247,37' fill='%234230a8' stroke='%234230a8' stroke-width='.8'/%3E%3Cpolygon points='300,0 300,59 247,37' fill='%233b2277' stroke='%233b2277' stroke-width='.8'/%3E%3Cpolygon points='0,28 41,60 51,90' fill='%23257a82' stroke='%23257a82' stroke-width='.8'/%3E%3Cpolygon points='0,28 51,90 0,90' fill='%233130a6' stroke='%233130a6' stroke-width='.8'/%3E%3Cpolygon points='41,60 90,58 51,90' fill='%2344288c' stroke='%2344288c' stroke-width='.8'/%3E%3Cpolygon points='90,58 74,90 51,90' fill='%234530a7' stroke='%234530a7' stroke-width='.8'/%3E%3Cpolygon points='90,58 115,43 138,90' fill='%23309ca5' stroke='%23309ca5' stroke-width='.8'/%3E%3Cpolygon points='90,58 138,90 74,90' fill='%233f2378' stroke='%233f2378' stroke-width='.8'/%3E%3Cpolygon points='115,43 163,46 138,90' fill='%233c288c' stroke='%233c288c' stroke-width='.8'/%3E%3Cpolygon points='163,46 159,90 138,90' fill='%2352288c' stroke='%2352288c' stroke-width='.8'/%3E%3Cpolygon points='163,46 216,28 218,90' fill='%234f288a' stroke='%234f288a' stroke-width='.8'/%3E%3Cpolygon points='163,46 218,90 159,90' fill='%233e237b' stroke='%233e237b' stroke-width='.8'/%3E%3Cpolygon points='216,28 247,37 218,90' fill='%237634b5' stroke='%237634b5' stroke-width='.8'/%3E%3Cpolygon points='247,37 244,90 218,90' fill='%236034b4' stroke='%236034b4' stroke-width='.8'/%3E%3Cpolygon points='247,37 300,59 300,90' fill='%23572685' stroke='%23572685' stroke-width='.8'/%3E%3Cpolygon points='247,37 300,90 244,90' fill='%236b2a93' stroke='%236b2a93' stroke-width='.8'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg) var(--bgpoly) center/cover fixed;color:var(--ink);font:15px/1.4 "gg sans","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,input,select,textarea,.card,.menu,.apanel,.badge,.bmain section{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.card,.apanel,.bmain section{--c:16px}.menu{--c:10px}.badge{--c:3px}
+input,select{width:100%;padding:.6rem .8rem;border:0;background:var(--input)}
+button{padding:.5rem .95rem;border:0;background:linear-gradient(135deg,#565b86 0 50%,#4a4f78 50% 100%);cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.p{background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);color:var(--accink)}
+button.d{background:linear-gradient(135deg,#5b2b45 0 50%,#4f2339 50% 100%);color:#ff8e9b}
+:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+.hide{display:none!important}
+.card{max-width:26rem;margin:8vh auto;padding:1.6rem;background:linear-gradient(160deg,#2a2f52 0 60%,#262a49 60% 100%);display:grid;gap:.7rem}
+.card h1{margin:0;font-size:1.5rem}.card p{margin:0;color:var(--mute)}
+.card .warn{border:1px solid var(--bad);padding:.5rem .7rem;font-size:.9rem;margin:0;color:var(--ink)}
+details summary{cursor:pointer;color:var(--acc)}
+.err{color:var(--bad);min-height:1.2em;font-size:.9rem}
+#app{display:grid;grid-template-columns:4.5rem 15rem minmax(0,1fr) 15rem;height:100%}
+#app.nomem{grid-template-columns:4.5rem 15rem minmax(0,1fr)}#app.nomem #mems{display:none}
+#rail{position:relative;background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:.8rem 0}
+#rail::before{content:"";position:absolute;left:0;top:.8rem;width:.32rem;height:3rem;background:#fff;clip-path:polygon(0 0,100% 20%,100% 80%,0 100%)}
+.logo{width:3rem;height:3rem;display:grid;place-items:center;font-weight:700;font-size:1.25rem;color:#fff;background:linear-gradient(135deg,var(--acc) 0 50%,var(--acc2) 50% 100%);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+#side{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.sh{height:5.6rem;display:flex;align-items:flex-end;padding:.8rem 1rem 1.1rem;font-weight:700;font-size:1.05rem;background:var(--banner) center/cover;text-shadow:0 1px 4px #000c;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;clip-path:polygon(0 0,100% 0,100% 80%,0 100%)}
+#nav{flex:1;overflow:auto;padding:.2rem .6rem}
+.lbl{padding:.9rem .4rem .3rem;font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.ch{display:block;width:100%;text-align:left;background:none;color:var(--mute);padding:.4rem .6rem;--c:5px}
+.ch:hover{background:var(--hover);color:var(--ink);filter:none}
+.ch.on,.ch.on:hover{background:linear-gradient(135deg,#3d4686 0 50%,#343c74 50% 100%);color:#fff}
+#me{display:flex;align-items:center;gap:.5rem;padding:.7rem .6rem .6rem;background:#181a30;clip-path:polygon(0 12px,12px 0,100% 0,100% 100%,0 100%)}
+#me .nm{flex:1;min-width:0;line-height:1.15}#me small{color:var(--mute)}#me button{padding:.3rem .55rem;font-size:.75rem}
+#main{display:flex;flex-direction:column;min-height:0;min-width:0;background:linear-gradient(rgba(22,24,46,.88),rgba(22,24,46,.88)),var(--bgpoly) center/cover}
+#top{display:flex;align-items:center;gap:.6rem;padding:0 1rem;min-height:3.2rem;background:#20243f;box-shadow:0 2px 0 #14162a}
+#hdr{flex:1;padding:.8rem 0;font-weight:700;display:flex;align-items:center;gap:.6rem;min-width:0}
+#hdr small{color:var(--mute);font-weight:400;padding-left:.7rem;border-left:2px solid var(--line)}
+#tm{padding:.35rem .8rem;font-size:.8rem}
+#msgs{flex:1;overflow:auto;padding:.5rem 0 1rem}
+.m{display:flex;gap:1rem;padding:.1rem 1rem;position:relative}
+.m:hover{background:#242848}.m.first{margin-top:1rem}
+.av{width:2.6rem;height:2.6rem;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;background-image:linear-gradient(135deg,rgba(255,255,255,.24) 0 50%,rgba(0,0,0,.16) 50% 100%);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.gut{width:2.6rem;flex:none;font-size:.65rem;color:var(--mute);text-align:center;opacity:0;line-height:1.5}
+.m:hover .gut{opacity:1}
+.mb{flex:1;min-width:0;overflow-wrap:anywhere}.mb b{margin-right:.5rem}.mb time{color:var(--mute);font-size:.72rem}
+.m .x{position:absolute;right:1rem;top:-.4rem;opacity:0;padding:.15rem .6rem;font-size:.75rem;background:var(--rail)}
+.m:hover .x{opacity:1}
+#send{padding:0 1rem 1.2rem}#send input{padding:.85rem 1.1rem;--c:12px}
+#send input:disabled{opacity:.6;cursor:not-allowed}
+#mems{background:var(--panel);overflow:auto;padding:.4rem .6rem}
+.mr{position:relative;display:flex;align-items:center;gap:.6rem;padding:.3rem .4rem}.mr:hover{background:var(--hover)}
+.mr .av{width:2rem;height:2rem;font-size:.85rem}
+.r-admin{color:#ffc857}.r-moderator{color:#35d0a5}
+.mr .dots{margin-left:auto;opacity:0;padding:.05rem .5rem;background:none;font-size:1.3rem;line-height:1;color:var(--ink)}
+.mr:hover .dots,.mr .dots:focus-visible,.mr.open .dots{opacity:1}
+#spbar{padding:.3rem .6rem .5rem}#spbtn{display:flex;align-items:center;gap:.5rem}
+.cnt{margin-left:auto;background:var(--acc);color:#fff;font-size:.7rem;padding:0 .5rem;min-width:1.3rem;text-align:center;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+#sup{display:none;flex-direction:column;flex:1;min-height:0}
+#main.sup #sup{display:flex}#main.sup #top,#main.sup #msgs,#main.sup #send{display:none}
+#suptop{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;min-height:3.2rem;background:#20243f;box-shadow:0 2px 0 #14162a}#suptop b{flex:1}
+#supbody{flex:1;overflow:auto;padding:1rem}#supbody p.muted{color:var(--mute);margin:0 0 .8rem}
+.tk{display:flex;gap:.8rem;align-items:center;padding:.7rem .9rem;margin-bottom:.5rem;background:var(--panel);cursor:pointer}
+.tk:hover{background:var(--hover)}.tk.closed{opacity:.6}.tk.head{cursor:default;flex-wrap:wrap}.tk.head:hover{background:var(--panel)}
+.tk .t{flex:1;min-width:0;overflow-wrap:anywhere}.tk small{display:block;color:var(--mute)}
+.pill{font-size:.65rem;padding:.1rem .5rem;background:var(--acc);color:#fff;text-transform:uppercase;letter-spacing:.04em}.pill.closed{background:#4a4f78}
+#supsend{padding:0 1rem 1.2rem}
+.asg{display:flex;align-items:center;gap:.4rem;color:var(--mute);font-size:.85rem}.asg select{width:auto;padding:.4rem .6rem}
+.tform{display:grid;gap:.6rem;max-width:36rem}.tform textarea{width:100%;min-height:7rem;padding:.6rem .8rem;border:0;background:var(--input);color:var(--ink);font:inherit;resize:vertical}
+.menu{position:absolute;right:.3rem;top:100%;z-index:5;background:linear-gradient(160deg,#1a1d38 0 60%,#171a33 60% 100%);padding:.35rem;min-width:12rem;display:grid;gap:.1rem}
+.menu small{color:var(--mute);padding:.3rem .6rem}
+.menu button{background:none;text-align:left;padding:.45rem .6rem;--c:5px}
+.menu button:hover{background:var(--acc);filter:none}.menu button.bad{color:var(--bad)}.menu button.bad:hover{background:var(--bad);color:#fff}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}#rail,#mems,#tm{display:none}#side{max-height:34vh}}
+.pic{display:block;max-width:100%;max-height:420px;margin-top:.4rem;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div id="v-connect" class="card hide">
+  <h1>Locked Community Channel</h1>
+  <p>Private chat that lives in your own database. Enter your community code to continue.</p>
+  <input id="code" placeholder="Community code" autocomplete="off">
+  <button class="p" id="go">Connect</button>
+  <details><summary>Starting a new community?</summary>
+    <div style="display:grid;gap:.5rem;margin-top:.6rem">
+      <input id="pu" placeholder="Supabase project URL">
+      <input id="pk" placeholder="Public key (anon or publishable)">
+      <button id="mk">Create community code</button>
+      <p id="made" style="word-break:break-all"></p>
+    </div>
+  </details>
+  <div class="err" id="e1"></div>
+</div>
+
+<div id="v-auth" class="card hide">
+  <h1 id="cname">Sign in</h1>
+  <input id="un" placeholder="Username" autocomplete="username">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="p" id="login">Log in</button>
+  <details><summary>Got an invite code?</summary>
+    <div style="display:grid;gap:.5rem;margin-top:.6rem">
+      <input id="inv" placeholder="Insert invite code" autocomplete="off">
+      <input id="nun" placeholder="Create username" autocomplete="off">
+      <input id="npw" type="password" placeholder="Create password (8+ characters)" autocomplete="new-password">
+      <p class="warn"><b>Don't lose your password.</b> There is no password reset, so if you forget it your account can't be recovered. Save it somewhere safe.</p>
+      <button class="p" id="join">Create account</button>
+      <div class="err" id="e3"></div>
+    </div>
+  </details>
+  <button id="other" style="background:none;color:var(--mute)">Use a different community</button>
+  <div class="err" id="e2"></div>
+</div>
+
+<div id="app" class="hide">
+  <div id="rail"><div class="logo" id="logo">H</div></div>
+  <aside id="side">
+    <div class="sh" id="sname"></div>
+    <div id="nav"><div id="chs"></div></div>
+    <div id="spbar"><button class="ch" id="spbtn">🎫 Support</button></div>    <div id="me"><div id="meav"></div><div class="nm"><b id="who"></b><br><small id="role"></small></div><button id="out">Log out</button></div>
+  </aside>
+  <main id="main">
+    <div id="top"><div id="hdr"></div><button id="tm" aria-label="Show or hide the member list">Members</button></div>
+    <div id="msgs"></div>
+    <div id="send"><div class="err" id="e4"></div><input id="body" placeholder="Message" maxlength="2000" autocomplete="off"></div>
+  <section id="sup">
+      <div id="suptop"><b id="suptitle">Support</b><button class="p" id="supnew">New ticket</button></div>
+      <div id="supbody"></div>
+      <div id="supsend" class="hide"><div class="err" id="e6"></div><input id="supin" placeholder="Reply" maxlength="2000" autocomplete="off"></div>
+    </section>
+  </main>
+  <aside id="mems"></aside>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const show=v=>{["connect","auth","app"].forEach(n=>$("#v-"+n+",#"+n).classList?.toggle("hide",n!==v))};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const enc=o=>"hc1."+btoa(JSON.stringify(o));
+const dec=c=>JSON.parse(atob(c.trim().replace(/^hc1\./,"")));
+const mail=u=>u.trim().toLowerCase()+"@chat.local";
+const NET=/failed to fetch|networkerror|load failed/i;
+const BAKED=/*__BAKED__*/null;const KEY="lcc-code";
+const COL=["#5865f2","#3ba55d","#eb459e","#d98a1c","#ed4245","#1abc9c","#9b59b6"];
+const ROLE={admin:"Admin",moderator:"Moderator",member:"Member"};
+let sb,code,me,chan,room,P={},chans=[],lastU=null,lastT=0,IVL={};
+
+function err(id,e){const m=e?(e.message||String(e)):"";$(id).textContent=NET.test(m)?"Can't reach the database. Check the project URL in your site, that your Supabase project isn't paused, and your internet connection.":m}
+const staff=()=>me&&(me.role==="admin"||me.role==="moderator");
+function note(m){$("#e4").textContent=m||""}
+function avatar(n){const a=el("div","av",n[0].toUpperCase());a.style.backgroundColor=COL[[...n].reduce((s,c)=>s+c.charCodeAt(0),0)%COL.length];return a}
+
+async function connect(c){
+  try{
+    const cfg=dec(c);
+    sb=window.supabase.createClient(cfg.u,cfg.k);
+    code=c.trim();
+    try{localStorage.setItem(KEY,code)}catch{}
+    try{history.replaceState(null,"",location.pathname)}catch{}
+    const{data:{session}}=await sb.auth.getSession();
+    $("#cname").textContent=BAKED?.n||new URL(cfg.u).hostname.split(".")[0];
+    session?await enter():show("auth");
+  }catch(e){show("connect");err("#e1","That code didn't work. Check it and try again.")}
+}
+
+async function enter(){
+  const{data:{user}}=await sb.auth.getUser();
+  const{data:p}=user?await sb.from("profiles").select("*").eq("id",user.id).maybeSingle():{};
+  if(!p||p.banned){await sb.auth.signOut();show("auth");err("#e2",p?.banned?"You are banned from this community.":"No membership found. Join with an invite code.");return}
+  me=p;chan=null;closeSupport();show("app");
+  const name=$("#cname").textContent||"Chat";
+  $("#logo").textContent=name[0].toUpperCase();$("#sname").textContent=name;
+  $("#meav").replaceChildren(avatar(p.username));$("#who").textContent=p.username;$("#role").textContent=ROLE[p.role];
+  await loadPeople();await loadTickets();await loadChannels();
+  room?.unsubscribe();
+  room=sb.channel("room")
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},x=>{if(x.new.channel_id===chan)add(x.new,true)})
+    .on("postgres_changes",{event:"DELETE",schema:"public",table:"messages"},x=>$(`[data-id="${x.old.id}"]`)?.remove())
+    .on("postgres_changes",{event:"*",schema:"public",table:"channels"},loadChannels)
+    .on("postgres_changes",{event:"*",schema:"public",table:"tickets"},onTickets)
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"ticket_messages"},x=>onTM(x.new))
+    .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},syncPeople)
+    .subscribe();
+}
+
+async function loadPeople(){
+  const{data}=await sb.from("profiles").select("*").order("username");
+  P={};(data||[]).forEach(p=>P[p.id]=p);
+  if(me&&me.role==="admin"){const r=await sb.from("invites").select("*");IVL=Object.fromEntries((r.data||[]).map(i=>[i.code,i.label||"no reference"]))}
+  renderMembers();
+}
+function renderMembers(){
+  const box=$("#mems");box.replaceChildren();
+  for(const[r,t]of[["admin","Admin"],["moderator","Moderators"],["member","Members"]]){
+    const L=Object.values(P).filter(p=>p.role===r&&!p.banned);if(!L.length)continue;
+    box.append(el("div","lbl",t+" - "+L.length));
+    L.forEach(p=>{const row=el("div","mr");row.append(avatar(p.username),el("span","r-"+r,p.username));
+      if(me&&me.role==="admin"&&p.role!=="admin"){const d=el("button","dots","\u22EF");d.setAttribute("aria-label","Options for "+p.username);d.onclick=e=>{e.stopPropagation();openMenu(row,p)};row.append(d)}
+      box.append(row)});
+  }
+}
+function closeMenu(){document.querySelectorAll(".menu").forEach(m=>m.remove());document.querySelectorAll(".mr.open").forEach(r=>r.classList.remove("open"))}
+function openMenu(row,p){
+  const was=row.classList.contains("open");closeMenu();if(was)return;
+  row.classList.add("open");const m=el("div","menu");
+  m.append(el("small",0,p.invite_code?"Joined with: "+(IVL[p.invite_code]||p.invite_code):"Joined without an invite"));
+  const act=(t,f,c)=>{const b=el("button",c||"",t);b.onclick=async e=>{e.stopPropagation();await f(b)};m.append(b)};
+  act(p.role==="moderator"?"Remove moderator":"Make moderator",()=>setProfile(p,p.role==="moderator"?{role:"member",support:false}:{role:"moderator"}));
+  if(p.role==="moderator")act(p.support?"Remove ticket access":"Give ticket access",()=>setProfile(p,{support:!p.support}));
+  act("Ban from community",b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Click again to ban "+p.username;return}return setProfile(p,{banned:true})},"bad");
+  row.append(m);
+}
+async function setProfile(p,patch){const{error}=await sb.from("profiles").update(patch).eq("id",p.id);if(error)return note(error.message);note("");closeMenu();await loadPeople()}
+async function syncPeople(){
+  await loadPeople();const p=P[me.id];
+  if(!p||p.banned){room?.unsubscribe();await sb.auth.signOut();show("auth");err("#e2","You are banned from this community.");return}
+  me=p;$("#role").textContent=ROLE[p.role];header();loadTickets().then(()=>{if(supView==="list")supList()});
+}
+
+let TK=[],supView=null,supId=null,supTok=0;
+const isSupport=()=>!!me&&(me.role==="admin"||(me.role==="moderator"&&!!me.support));
+const canHandle=t=>isSupport()||(t.assigned_to===me.id&&staff());
+const inbox=()=>isSupport()||TK.some(t=>t.user_id!==me.id);
+const asg=t=>t.assigned_to===me.id?"assigned to you":t.assigned_to?"assigned to "+((P[t.assigned_to]||{}).username||"unknown"):"unassigned";
+function closeSupport(){$("#main").classList.remove("sup");supView=null;$("#spbtn").classList.remove("on")}
+async function loadTickets(){
+  const{data}=await sb.from("tickets").select("*").order("updated_at",{ascending:false});TK=data||[];
+  const o=TK.filter(t=>t.status==="open"&&t.user_id!==me.id).length,b=$("#spbtn");b.replaceChildren(el("span",0,"\u{1F3AB} Support"));
+  if(staff()&&o)b.append(el("span","cnt",String(o)));
+}
+function openSupport(){
+  note("");$("#main").classList.add("sup");$("#spbtn").classList.add("on");
+  document.querySelectorAll("#chs .ch").forEach(x=>x.classList.remove("on"));supList();
+}
+async function supList(){
+  supView="list";supId=null;await loadTickets();
+  $("#suptitle").textContent=inbox()?"Support inbox":"Support";$("#supnew").classList.remove("hide");$("#supsend").classList.add("hide");
+  const box=$("#supbody");box.replaceChildren();
+  box.append(el("p","muted",isSupport()?"Tickets from members. Only the admin, moderators the admin has given ticket access to, and the moderator a ticket is assigned to can see them.":inbox()?"Tickets the admin has assigned to you appear here, along with any of your own.":"This is how you contact the admin. Open a ticket and only the admin and the moderators they have chosen can see it. Tickets are not end-to-end encrypted, so never include your password."));
+  if(!TK.length)box.append(el("p","muted",inbox()?"No tickets yet.":"You have no tickets yet."));
+  [...TK].sort((a,b)=>(a.status==="open"?0:1)-(b.status==="open"?0:1)).forEach(t=>{
+    const r=el("div","tk"+(t.status==="closed"?" closed":"")),w=el("div","t");
+    w.append(el("b",0,t.subject),el("small",0,(t.user_id!==me.id?"from "+((P[t.user_id]||{}).username||"unknown")+" \u00B7 ":"")+((isSupport()||t.assigned_to===me.id)?asg(t)+" \u00B7 ":"")+"updated "+new Date(t.updated_at).toLocaleString([],{dateStyle:"short",timeStyle:"short"})));
+    r.append(w,el("span","pill"+(t.status==="closed"?" closed":""),t.status));r.onclick=()=>supTicket(t.id);box.append(r)});
+}
+function supNew(){
+  supView="new";supId=null;$("#suptitle").textContent="New ticket";$("#supnew").classList.add("hide");$("#supsend").classList.add("hide");
+  const box=$("#supbody");box.replaceChildren();
+  const f=el("div","tform"),s=el("input"),m=el("textarea"),e=el("div","err"),b=el("button","p","Send to support"),c=el("button",0,"Cancel");
+  s.placeholder="Subject";s.maxLength=100;m.placeholder="Describe the problem";m.maxLength=2000;
+  b.onclick=async()=>{e.textContent="";const sub=s.value.trim(),body=m.value.trim();if(!sub||!body){e.textContent="Add a subject and a message.";return}
+    const{data,error}=await sb.rpc("open_ticket",{subject:sub,body});if(error){e.textContent=error.message;return}await loadTickets();supTicket(data)};
+  c.onclick=supList;
+  f.append(el("p","muted","Only the admin and moderators with ticket access can see this. It is not end-to-end encrypted, so do not include passwords."),s,m,e,b,c);box.append(f);
+}
+function tmRow(m){const r=el("div","m first"),b=el("div","mb");
+  b.append(el("b","r-"+((P[m.user_id]||{}).role||"member"),m.username),el("time",0,new Date(m.created_at).toLocaleString([],{dateStyle:"short",timeStyle:"short"})),el("div",0,m.body));
+  r.dataset.tm=m.id;r.append(avatar(m.username),b);return r}
+async function supTicket(id){
+  supView="ticket";supId=id;const tok=++supTok;const t=TK.find(x=>x.id===id);if(!t)return supList();
+  $("#suptitle").textContent=t.subject;$("#supnew").classList.add("hide");
+  const box=$("#supbody");box.replaceChildren();
+  const head=el("div","tk head"),w=el("div","t"),back=el("button",0,"Back to tickets");
+  w.append(el("b",0,"Ticket #"+t.id),el("small",0,"from "+((P[t.user_id]||{}).username||"unknown")));
+  if(me.role!=="admin"&&t.assigned_to&&canHandle(t))w.append(el("small",0,"Assigned to "+(t.assigned_to===me.id?"you":((P[t.assigned_to]||{}).username||"unknown"))));
+  back.onclick=supList;head.append(w,el("span","pill"+(t.status==="closed"?" closed":""),t.status),back);
+  if(canHandle(t)){const tg=el("button",t.status==="open"?"d":"p",t.status==="open"?"Close ticket":"Reopen");
+    tg.onclick=async()=>{const{error}=await sb.from("tickets").update({status:t.status==="open"?"closed":"open"}).eq("id",id);if(error)note(error.message);else{await loadTickets();supTicket(id)}};head.append(tg)}
+  if(me.role==="admin"){
+    const sel=el("select"),lab=el("label","asg","Assigned to "),mk=(v,x)=>{const o=el("option",0,x);o.value=v;return o};
+    sel.setAttribute("aria-label","Assign this ticket to a moderator");
+    sel.append(mk("","Unassigned"),...Object.values(P).filter(p=>p.role==="moderator"&&!p.banned).map(p=>mk(p.id,p.username)));
+    sel.value=t.assigned_to||"";
+    sel.onchange=async()=>{const{error}=await sb.from("tickets").update({assigned_to:sel.value||null}).eq("id",id);if(error){note(error.message);sel.value=t.assigned_to||""}else{await loadTickets();supTicket(id)}};
+    lab.append(sel);head.append(lab);
+  }
+  box.append(head);
+  const{data}=await sb.from("ticket_messages").select("*").eq("ticket_id",id).order("id");if(supId!==id||tok!==supTok)return;
+  document.querySelectorAll("#supbody [data-tm]").forEach(x=>x.remove());
+  (data||[]).forEach(m=>box.append(tmRow(m)));
+  const closed=t.status==="closed";$("#supsend").classList.remove("hide");$("#supin").disabled=closed;
+  $("#supin").placeholder=closed?"This ticket is closed"+(canHandle(t)?". Reopen it to reply.":"."):"Reply";box.scrollTop=1e9;
+}
+async function supReply(){
+  const b=$("#supin").value.trim();if(!b||!supId)return;$("#e6").textContent="";$("#supin").value="";
+  const{error}=await sb.from("ticket_messages").insert({ticket_id:supId,body:b});if(error){$("#e6").textContent=error.message;$("#supin").value=b}
+}
+async function onTickets(){await loadTickets();if(supView==="list")supList();else if(supView==="ticket"&&supId)supTicket(supId)}
+function onTM(m){if(supView==="ticket"&&m.ticket_id===supId&&!$(`[data-tm="${m.id}"]`)){const box=$("#supbody");box.append(tmRow(m));box.scrollTop=1e9}}
+
+async function loadChannels(){
+  const{data}=await sb.from("channels").select("*").order("id");chans=data||[];
+  const box=$("#chs");box.replaceChildren();box.append(el("div","lbl","Channels"));
+  chans.forEach(c=>{const b=el("button","ch"+(c.id===chan?" on":""),"# "+c.name);b.dataset.id=c.id;b.onclick=()=>open(c.id);box.append(b)});
+  if(supView)header();
+  else if(chans.length&&!chans.some(c=>c.id===chan))open(chans[0].id);
+  else if(!chans.length){chan=null;$("#msgs").replaceChildren();header()}
+  else header();
+}
+function header(){
+  const c=chans.find(x=>x.id===chan),h=$("#hdr");
+  h.replaceChildren(el("span",0,c?"# "+c.name:"No channels yet"));
+  const can=!!c&&(staff()||!!c.writable);
+  if(c&&!can)h.append(el("small",0,"Read-only"));
+  $("#body").disabled=!can;$("#body").placeholder=!c?"No channel selected":can?"Message #"+c.name:"Only admins and moderators can post here. Use Support to contact them.";
+}
+async function open(id){
+  note("");closeSupport();chan=id;lastU=null;lastT=0;$("#msgs").replaceChildren();
+  document.querySelectorAll("#chs .ch").forEach(b=>b.classList.toggle("on",+b.dataset.id===id));header();
+  const{data}=await sb.from("messages").select("*").eq("channel_id",id).order("id",{ascending:false}).limit(100);
+  (data||[]).reverse().forEach(m=>add(m));$("#msgs").scrollTop=1e9;
+}
+const IMG=/<img\s+src="(https:\/\/[^"\s<>]{4,500})"(?:\s+alt="([^"<>]{0,100})")?\s*\/?>/gi;
+// Message text is always shown as plain text. Only STAFF posts may contain <img src="https://..." alt="...">, rebuilt here as a real element (no other HTML ever runs).
+function bodyEl(cls,m){
+  const d=el("div",cls),t=m.body,st=["admin","moderator"].includes(P[m.user_id]?.role);let pos=0;
+  if(st&&!(BAKED&&BAKED.i===false))for(const x of t.matchAll(IMG)){
+    d.append(document.createTextNode(t.slice(pos,x.index)));
+    const i=document.createElement("img");i.className="pic";i.src=x[1];i.alt=x[2]||"image";i.loading="lazy";i.referrerPolicy="no-referrer";d.append(i);pos=x.index+x[0].length;
+  }
+  d.append(document.createTextNode(t.slice(pos)));return d;
+}
+function add(m,live){
+  const box=$("#msgs"),stick=box.scrollHeight-box.scrollTop-box.clientHeight<80,t=new Date(m.created_at).getTime();
+  const first=m.user_id!==lastU||t-lastT>300000;lastU=m.user_id;lastT=t;
+  const r=el("div","m"+(first?" first":""));r.dataset.id=m.id;
+  if(first){
+    const b=el("div","mb");
+    b.append(el("b","r-"+(P[m.user_id]?.role||"member"),m.username),el("time",0,new Date(m.created_at).toLocaleString([],{dateStyle:"short",timeStyle:"short"})),bodyEl("",m));
+    r.append(avatar(m.username),b);
+  }else r.append(el("div","gut",new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})),bodyEl("mb",m));
+  if(staff()){const x=el("button","x","Delete");x.onclick=()=>sb.from("messages").delete().eq("id",m.id).then(({error})=>error||r.remove());r.append(x)}
+  box.append(r);if(!live||stick)box.scrollTop=1e9;
+}
+
+async function auth(kind){
+  const E=kind==="join"?"#e3":"#e2";err("#e2");err("#e3");
+  const u=$(kind==="join"?"#nun":"#un").value.trim().toLowerCase(),p=$(kind==="join"?"#npw":"#pw").value;
+  if(!/^[a-z0-9_]{3,20}$/.test(u))return err(E,"Username must be 3-20 letters, numbers or underscores.");
+  if(p.length<8)return err(E,"Password needs at least 8 characters.");
+  try{
+    if(kind==="login"){const{error}=await sb.auth.signInWithPassword({email:mail(u),password:p});if(error)throw error}
+    else{
+      let r=await sb.auth.signUp({email:mail(u),password:p});
+      if(r.error&&/already/i.test(r.error.message))r=await sb.auth.signInWithPassword({email:mail(u),password:p});
+      if(r.error)throw r.error;
+      if(!r.data.session)throw new Error("Turn off 'Confirm email' in Supabase Auth settings.");
+      const{error:e2}=await sb.rpc("join_community",{uname:u,invite:$("#inv").value.trim().toLowerCase()});
+      if(e2){await sb.auth.signOut();throw e2}
+    }
+    await enter();
+  }catch(e){const m=e&&e.message||"";err(E,kind==="join"&&/invalid login|already registered|duplicate key|profiles_username/i.test(m)?{message:"That username is already taken. Please choose a different one."}:e)}
+}
+
+$("#go").onclick=()=>connect($("#code").value);
+$("#mk").onclick=()=>{const u=$("#pu").value.trim(),k=$("#pk").value.trim();
+  if(!/^https:\/\//.test(u)||!k)return err("#e1","Enter the project URL and the public key.");
+  const c=enc({u,k});$("#made").textContent="Your code (save it): "+c;$("#code").value=c;err("#e1")};
+$("#login").onclick=()=>auth("login");$("#join").onclick=()=>auth("join");
+$("#other").onclick=()=>{try{localStorage.removeItem(KEY)}catch{}show("connect")};
+$("#out").onclick=async()=>{room?.unsubscribe();await sb.auth.signOut();show("auth")};
+$("#tm").onclick=()=>$("#app").classList.toggle("nomem");
+async function sendMsg(){
+  const b=$("#body").value.trim();const cc=chans.find(x=>x.id===chan);if(!b||!cc||!(staff()||cc.writable))return;note("");$("#body").value="";
+  const{error}=await sb.from("messages").insert({channel_id:chan,body:b});if(error){note(error.message);$("#body").value=b}
+}
+const onEnter=(id,fn)=>{$(id).onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();fn()}}};
+onEnter("#body",sendMsg);onEnter("#un",()=>auth("login"));onEnter("#pw",()=>auth("login"));
+onEnter("#inv",()=>auth("join"));onEnter("#nun",()=>auth("join"));onEnter("#npw",()=>auth("join"));onEnter("#code",()=>$("#go").onclick());
+document.addEventListener("click",closeMenu);
+$("#spbtn").onclick=openSupport;$("#supnew").onclick=supNew;onEnter("#supin",supReply);
+
+(()=>{if(BAKED){$("#other").classList.add("hide");connect(enc({u:BAKED.u,k:BAKED.k}));return}let c=location.hash.slice(1);if(!c)try{c=localStorage.getItem(KEY)}catch{}
+  c?connect(c):show("connect")})();
+</script>
+</body>
+</html>
