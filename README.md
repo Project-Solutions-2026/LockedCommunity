@@ -29,7 +29,7 @@ It was designed as an alternative to chat platforms where messages can end up pu
 8. [Known limitations and what has not been tested](#known-limitations-and-what-has-not-been-tested)
 9. [Repository layout](#repository-layout)
 10. [Upgrading](#upgrading)
-11. [Reporting a vulnerability](#reporting-a-vulnerability)
+11. [Feedback and reporting problems](#feedback-and-reporting-problems)
 12. [License](#license)
 
 ---
@@ -246,9 +246,12 @@ Communities that people build with the builder are separate: each one is its own
 
 ---
 
-## Reporting a vulnerability
+## Feedback and reporting problems
 
-Please report security problems privately, not in public issues. Add your contact method here before publishing: `<security contact: email or private advisory link>`.
+This is a spare-time project. Replies are not guaranteed, but every report is read.
+
+- **Feedback, questions, test results:** open a post in the repository's **Discussions** tab, or an **Issue** for a bug. These are public, so never post passwords, community addresses, invite codes or personal details.
+- **Security problems:** please **do not post them publicly**. Use the **Report a vulnerability** button under the repository's **Security** tab. Reports there are private. Please include what you did, what you expected, and what happened instead.
 
 ---
 
