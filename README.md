@@ -38,6 +38,8 @@ It was designed as an alternative to chat platforms where messages can end up pu
 
 There is no central server run by the project. `builder.html` is a page that runs **entirely in your browser** and produces files for you to download. You put those files on your own hosting.
 
+Every download from the builder includes its own full `README.md` (setup, running the community, privacy, limits, troubleshooting, upgrades), written for the person who runs that community. The source of those guides is `standard/README.template.md` and `lite/README.template.md`.
+
 ### Standard edition
 
 ```
@@ -50,7 +52,7 @@ Browser  ──►  your static site (GitHub Pages etc.)  ──►  your Supaba
 3. You paste `setup.sql` into the Supabase SQL editor and run it, then upload the site files to any static host.
 4. Rules (who can read, who can post, who can see tickets) are enforced **inside the database** with Row Level Security and database functions. The web pages are just a client; changing them in browser dev tools does not grant extra access.
 
-Usernames are mapped to internal addresses of the form `<username>@chat.local`, so members never provide an email. For this reason **Confirm email must be off** in Supabase Auth, and there is **no password reset**: a lost password means the admin must remove the member and issue a new invite.
+Usernames are mapped to internal addresses of the form `<username>@chat.local`, so members never provide an email. For this reason **Confirm email must be off** in Supabase Auth, and there is **no password recovery by design**: a lost password means that account is gone. The member needs a new invite and a new username, and the admin bans the old account.
 
 The builder refuses `service_role` and `sb_secret` keys. Only the public key belongs in a site.
 
@@ -147,6 +149,21 @@ Put it behind a reverse proxy that provides HTTPS if it will be reachable beyond
 
 ---
 
+## How data is encrypted
+
+| Layer | Standard edition | Lite edition |
+|---|---|---|
+| Browser to backend | TLS (HTTPS). Supabase documents that its project APIs accept only TLS 1.2 or 1.3. | Only if you put an HTTPS reverse proxy in front. The program itself speaks plain HTTP on your machine. |
+| Stored data | Encrypted at rest by Supabase (it states AES-256 for all customer data). Automatic. | **Not encrypted by this program.** Use full-disk encryption. |
+| Passwords | Hashed (bcrypt) by Supabase Auth. Never stored in plain text. | PBKDF2-SHA256, 600,000 iterations, random salt. |
+| Message contents | Readable by the project owner and by Supabase. | Readable by the server owner. |
+
+**Encrypted does not mean end-to-end encrypted.** Encryption in transit and at rest protects against outsiders, stolen disks and stolen backups. It does not protect against the people who run the service, because the database has to read the messages to serve them. If you need messages that even the host cannot read, this software does not provide that.
+
+The Supabase claims come from Supabase's own security page (supabase.com/security) and documentation, and can change. Check them for your own situation.
+
+**No password recovery.** Because passwords are only ever stored as hashes and there is no email, nothing can send or reveal a lost password. A lost password means a lost account. This is deliberate: a recovery route is also an attack route.
+
 ## How security works
 
 ### Lite edition
@@ -207,7 +224,7 @@ Stated plainly:
 - **Invite guessing in Standard** is limited only by Supabase's own rate limits. Anyone can create a bare Supabase auth account, but without a valid invite it gets no access.
 - **Tor / Safest mode and onion services have not been tested.** The Lite edition avoids JavaScript and outside resources, which is the precondition, but real-world testing is still needed.
 - **Python 3.8 compatibility is untested**; it was developed and tested on a current Python 3.
-- **No password reset**, no email, no two-factor authentication.
+- **No password recovery**, no email, no two-factor authentication. Lose a password and that account is gone.
 - **Single-process server.** Lite is meant for small communities, not large deployments.
 
 ---
@@ -222,10 +239,13 @@ Stated plainly:
 | `standard/index.html` | Standard community page (template the builder fills in) |
 | `standard/admin.html` | Standard admin page (template) |
 | `standard/setup.sql` | Standard database schema, rules and functions |
+| `standard/README.template.md` | The full guide the builder puts inside every Standard download |
+| `lite/README.template.md` | The full guide the builder puts inside every Lite download |
 | `standard/migrations/migrate-v*.sql` | Upgrade scripts for older Standard deployments |
 | `tests/test_lite.py` | Test suite for Lite (`python3 tests/test_lite.py`) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `LICENSE` | MIT license |
+| `CHANGELOG.md` | What changed in each release |
 
 The builder contains its own copies of the files in `lite/` and `standard/`, so it works as a single page. Keep them in step when you change either.
 
