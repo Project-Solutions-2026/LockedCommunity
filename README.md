@@ -4,34 +4,30 @@ A private, open-source community you host yourself. Members join with an invite 
 
 It was designed as an alternative to chat platforms where messages can end up public or indexed by search engines.
 
-- **No public pages.** Everything sits behind a login. Search engines see only a login form (Standard edition also ships a `robots.txt`).
-- **Per-channel posting.** The admin marks each channel **read-only** (only admin and moderators post) or **members can post**, and can switch it at any time. Posting is never open to the public: everyone must be a logged-in member.
-- **Support tickets.** The only way a member talks to staff. Mandatory in every community, and each member can have **one open ticket at a time**.
-- **No direct messages.** Members cannot message each other or staff privately.
-- **Images.** Admins and moderators can embed pictures with an `<img>` tag. See [Images](#images-in-posts).
-- **Two editions**, chosen in the builder:
-  - **Standard**: static site + a free Supabase database. Needs JavaScript.
-  - **Lite**: one Python file, no dependencies, **works with JavaScript turned off**.
+- No public pages. Everything sits behind a login. Search engines see only a login form (Standard edition also ships a `robots.txt`).
+- Per-channel posting. The admin marks each channel **read-only** (only admin and moderators post) or **members can post**, and can switch it at any time. Posting is never open to the public: everyone must be a logged-in member.
+- Support tickets. The only way a member talks to staff. Mandatory in every community, and each member can have **one open ticket at a time**.
+- No direct messages. Members cannot message each other or staff privately.
+- Images. Admins and moderators can embed pictures with an `<img>` tag. See [Images](#images-in-posts).
+- Two editions, chosen in the builder:
+  - Standard: static site + a free Supabase database. Needs JavaScript.
+  - Lite: one Python file, no dependencies, **works with JavaScript turned off**.
 
 > **Status: not independently audited.** Read [Known limitations](#known-limitations-and-what-has-not-been-tested) before trusting it with anything sensitive.
 
----
+## Who owns it
 
-## Open source. Public. Nobody owns it.
+Nobody. All of it is in this repository: the builder, both editions, the database rules and the tests, so anyone can read it, check it, run it, change it or share it. It's released under the [MIT licence](LICENSE), which means you can use it, copy it and build on it for free, for any community, as long as you keep the licence notice with copies.
 
-- **Open source.** All of it is in this repository: the builder, both editions, the database rules and the tests. Anyone can read it, check it, run it, change it or share it.
-- **Free for anyone, for any community.** It's released under the [MIT licence](LICENSE): use it, copy it, change it and build on it, free of charge. The only condition is keeping the licence notice with copies.
-- **Nobody controls it.** There's no company behind it, no central server, no account with this project and no off switch. The builder runs in your browser and your community runs on your own hosting. Once you've built it, **it's yours**: this project can't see it, change it or shut it down.
-- **No tracking.** No analytics and no ads. The Lite edition makes no outside requests at all, apart from pictures your staff choose to embed. The Standard edition loads one script from a CDN (see [Known limitations](#known-limitations-and-what-has-not-been-tested)).
-- **Nothing personal needed.** Members join with an invite code, a username and a password. No email, no phone number, no real name.
+There's no company behind it, no central server, no account with this project and no off switch. The builder runs in your browser and your community runs on your own hosting, so once you've built it, it's yours. This project can't see it, change it or shut it down.
 
-To be clear about what "nobody owns it" means: nobody owns the *software*. Your community's messages are still readable by its admin and by whoever runs the hosting, because Locked Community Channel is not end-to-end encrypted. See [How privacy works](#how-privacy-works).
+There are no analytics or ads. The Lite edition makes no outside requests at all, apart from pictures your staff choose to embed, and the Standard edition loads one script from a CDN (see [Known limitations](#known-limitations-and-what-has-not-been-tested)). Members join with an invite code, a username and a password, with no email, phone number or real name.
 
----
+To be clear about what "nobody owns it" means: nobody owns the software. Your community's messages can still be read by its admin and by whoever runs the hosting, because Locked Community Channel is not end-to-end encrypted. See [How privacy works](#how-privacy-works).
 
 ## Contents
 
-1. [Open source. Public. Nobody owns it.](#open-source-public-nobody-owns-it)
+1. [Who owns it](#who-owns-it)
 2. [How it works](#how-it-works)
 3. [Roles and features](#roles-and-features)
 4. [Quick start](#quick-start)
@@ -44,8 +40,6 @@ To be clear about what "nobody owns it" means: nobody owns the *software*. Your 
 11. [Upgrading](#upgrading)
 12. [Feedback and reporting problems](#feedback-and-reporting-problems)
 13. [License](#license)
-
----
 
 ## How it works
 
@@ -79,8 +73,6 @@ Browser (JavaScript may be off)  ──►  lcc_lite.py  ──►  lcc.db (SQLi
 
 This edition suits browsers and networks where JavaScript is disabled, such as Tor Browser at its Safest level. Setting it up behind an onion service is possible (set `onion_address` and the server advertises it with an `Onion-Location` header), **but that has not been tested here**.
 
----
-
 ## Roles and features
 
 | | Member | Moderator | Admin |
@@ -96,12 +88,10 @@ This edition suits browsers and networks where JavaScript is disabled, such as T
 | Create invite codes (1 to 100 uses, with a reference label) | no | no | yes |
 | Promote or demote moderators, grant ticket access, ban members | no | no | yes |
 
-- **Invite codes**: 8 characters from a 31-symbol alphabet (roughly 39.6 bits). Each has a use count from 1 to 100 and a label so you can track who it was given to. Use counts are checked and incremented in a single atomic update, so a code cannot be over-used by racing requests.
-- **Admin page** at a path you choose (default `admin`). In Lite, admin routes return a plain 404 to anyone who is not the admin.
-- **Bans** remove access immediately. In Lite, a ban also revokes the person's sessions.
+- Invite codes: 8 characters from a 31-symbol alphabet (roughly 39.6 bits). Each has a use count from 1 to 100 and a label so you can track who it was given to. Use counts are checked and incremented in a single atomic update, so a code cannot be over-used by racing requests.
+- Admin page at a path you choose (default `admin`). In Lite, admin routes return a plain 404 to anyone who is not the admin.
+- Bans remove access immediately. In Lite, a ban also revokes the person's sessions.
 - Destructive actions (ban, delete, channel delete) ask for confirmation.
-
----
 
 ## Images in posts
 
@@ -116,11 +106,9 @@ How it behaves, exactly:
 - Only posts written by an **admin or moderator** can contain pictures. A member's post is always shown as plain text, even in a members-can-post channel, so members cannot use images as tracking pixels.
 - The address must start with `https://`. Only `src` and an optional `alt` are understood; any other attribute, other HTML tag, `javascript:` address or `http://` address is shown as plain text and never runs.
 - The picture is created by the site itself (never copied HTML), with `loading="lazy"` and `referrerpolicy="no-referrer"`.
-- **Privacy trade-off:** the picture is fetched by each reader's browser directly from the site that hosts it, so that site can see the reader's IP address and when they looked. Host images somewhere you trust.
+- Privacy trade-off: the picture is fetched by each reader's browser directly from the site that hosts it, so that site can see the reader's IP address and when they looked. Host images somewhere you trust.
 - To switch the feature off, untick **Allow admins and moderators to post images** in the builder (or set `"allow_images": false` in Lite's `config.json`). In Lite, turning it off also narrows the content security policy back to `img-src 'self'`.
 - Lite sends `img-src 'self' https:` only while images are enabled. The Standard edition is a static site, so it cannot set response headers and relies on the code above instead.
-
----
 
 ## Quick start
 
@@ -140,27 +128,23 @@ Put it behind a reverse proxy that provides HTTPS if it will be reachable beyond
 2. Run the generated `setup.sql` in Supabase; upload the generated site to your static host.
 3. In Supabase Auth settings, turn **Confirm email** off.
 
----
-
 ## How privacy works
 
 **What the design does:**
 
-- **No central service.** The project operates no server that your community talks to. The builder runs locally in your browser and sends nothing anywhere; what you type goes only into the files you download.
-- **You choose the host.** Messages live in your own Supabase project or your own SQLite file.
-- **Login-only content.** Channels, members and tickets are not served to anonymous visitors, so there is nothing for a crawler to index.
-- **No member-to-member messaging.** There is no direct message feature to leak or moderate.
-- **No email, no phone number.** Members hold only a username, a password and the invite code they were given.
-- **Lite edition specifics**: no JavaScript, no analytics, no third-party requests except pictures that staff deliberately embed (see Images; the content policy otherwise forbids them, and you can switch images off), no cookies other than the session cookie, no access logs written by the server, `Referrer-Policy: no-referrer`, and `Cache-Control: no-store`.
+- No central service. The project operates no server that your community talks to. The builder runs locally in your browser and sends nothing anywhere; what you type goes only into the files you download.
+- You choose the host. Messages live in your own Supabase project or your own SQLite file.
+- Login-only content. Channels, members and tickets are not served to anonymous visitors, so there is nothing for a crawler to index.
+- No member-to-member messaging. There is no direct message feature to leak or moderate.
+- No email, no phone number. Members hold only a username, a password and the invite code they were given.
+- Lite edition specifics: no JavaScript, no analytics, no third-party requests except pictures that staff deliberately embed (see Images; the content policy otherwise forbids them, and you can switch images off), no cookies other than the session cookie, no access logs written by the server, `Referrer-Policy: no-referrer`, and `Cache-Control: no-store`.
 
 **What it does not do (be clear about this):**
 
-- **It is not end-to-end encrypted.** The admin, and whoever controls the hosting or database, can read every channel and every ticket. Pick a host you trust, and tell members that tickets are visible to staff.
+- It is not end-to-end encrypted. The admin, and whoever controls the hosting or database, can read every channel and every ticket. Pick a host you trust, and tell members that tickets are visible to staff.
 - Standard edition uses Supabase and a CDN, which can see connection metadata such as IP addresses.
 - Lite does not hide your IP address by itself; use Tor or a VPN if that matters.
 - The SQLite database in Lite is **not encrypted at rest**. Use disk encryption.
-
----
 
 ## How data is encrypted
 
@@ -194,12 +178,10 @@ The Supabase claims come from Supabase's own security page (supabase.com/securit
 
 ### Standard edition
 
-- **Row Level Security** on every table; posting policies allow only staff; tickets are visible only to their owner, the admin, moderators with ticket access, or a moderator the ticket was delegated to.
+- Row Level Security on every table; posting policies allow only staff; tickets are visible only to their owner, the admin, moderators with ticket access, or a moderator the ticket was delegated to.
 - Security-definer functions handle joining with an invite, opening tickets (limit of 1 open per member), and the rule that members may post only in channels marked writable (an RLS policy on `messages`) and claiming the admin account; invite use counts are updated atomically.
 - Auth is Supabase's: password hashing and sessions are handled by Supabase, not by this project.
 - The public (anon) key is meant to be visible. That is safe **only because** of the RLS rules; never put a `service_role` key in a site.
-
----
 
 ## Why open source does not weaken security
 
@@ -212,8 +194,6 @@ Open source also helps users:
 - You can check that the file you deploy is the file in the repository.
 - There is no hidden telemetry: the code is small enough to read.
 
----
-
 ## Verify it yourself
 
 1. **Read the server.** `lite/lcc_lite.py` is a single file of about 880 lines using only the standard library.
@@ -222,25 +202,21 @@ Open source also helps users:
 4. **Watch the network.** In your browser's developer tools, a Lite page should make requests only to its own address. Standard loads one script from a CDN (see below).
 5. **Read the SQL.** `setup.sql` is the complete Standard rule set (about 9 KB).
 
----
-
 ## Known limitations and what has not been tested
 
 Stated plainly:
 
-- **Not audited.** No independent security review has been done.
-- **Standard SQL has not been run against a live Supabase project.** It was tested only against a simulated backend. Run it on a throwaway project first and test with several accounts.
-- **Not end-to-end encrypted**; staff and hosts can read everything, including tickets.
-- **Third-party scripts without integrity hashes.** The Standard site loads `supabase-js` 2.45.4 from `cdn.jsdelivr.net`; the builder page loads JSZip from `cdnjs.cloudflare.com`. Neither has a Subresource Integrity hash. For stricter setups, self-host these files.
-- **Account lockout can be abused.** Because lockout is per username, someone who knows a username can lock it out for five minutes. The counter also resets when the Lite server restarts.
-- **Reverse proxy trust.** Lite trusts `X-Forwarded-Proto` to decide whether to set `Secure` cookies and HSTS. Bind to `127.0.0.1` so only your proxy can reach it. HTTPS behind a reverse proxy has not been tested here.
-- **Invite guessing in Standard** is limited only by Supabase's own rate limits. Anyone can create a bare Supabase auth account, but without a valid invite it gets no access.
-- **Tor / Safest mode and onion services have not been tested.** The Lite edition avoids JavaScript and outside resources, which is the precondition, but real-world testing is still needed.
-- **Python 3.8 compatibility is untested**; it was developed and tested on a current Python 3.
-- **No password recovery**, no email, no two-factor authentication. Lose a password and that account is gone.
-- **Single-process server.** Lite is meant for small communities, not large deployments.
-
----
+- Not audited. No independent security review has been done.
+- Standard SQL has not been run against a live Supabase project. It was tested only against a simulated backend. Run it on a throwaway project first and test with several accounts.
+- Not end-to-end encrypted; staff and hosts can read everything, including tickets.
+- Third-party scripts without integrity hashes. The Standard site loads `supabase-js` 2.45.4 from `cdn.jsdelivr.net`; the builder page loads JSZip from `cdnjs.cloudflare.com`. Neither has a Subresource Integrity hash. For stricter setups, self-host these files.
+- Account lockout can be abused. Because lockout is per username, someone who knows a username can lock it out for five minutes. The counter also resets when the Lite server restarts.
+- Reverse proxy trust. Lite trusts `X-Forwarded-Proto` to decide whether to set `Secure` cookies and HSTS. Bind to `127.0.0.1` so only your proxy can reach it. HTTPS behind a reverse proxy has not been tested here.
+- Invite guessing in Standard is limited only by Supabase's own rate limits. Anyone can create a bare Supabase auth account, but without a valid invite it gets no access.
+- Tor / Safest mode and onion services have not been tested. The Lite edition avoids JavaScript and outside resources, which is the precondition, but real-world testing is still needed.
+- Python 3.8 compatibility is untested; it was developed and tested on a current Python 3.
+- No password recovery, no email, no two-factor authentication. Lose a password and that account is gone.
+- Single-process server. Lite is meant for small communities, not large deployments.
 
 ## Repository layout
 
@@ -270,23 +246,17 @@ The builder contains its own copies of the files in `lite/` and `standard/`, so 
 
 Communities that people build with the builder are separate: each one is its own site (Standard) or its own server (Lite).
 
----
-
 ## Upgrading
 
-- **Lite**: replace `lcc_lite.py` (from `lite/` in this repository); `lcc.db` and `config.json` carry over (the new channel setting is added automatically; existing channels stay read-only). Back up `lcc.db` first.
-- **Standard**: regenerate the site in the builder. For an existing database, run the relevant `standard/migrations/migrate-v*.sql` files in order (`v2`, `v5`, `v6`, `v7`, `v8`; v8 adds members-can-post channels and the one-ticket limit), only the ones newer than your deployment. Back up first.
-
----
+- Lite: replace `lcc_lite.py` (from `lite/` in this repository); `lcc.db` and `config.json` carry over (the new channel setting is added automatically; existing channels stay read-only). Back up `lcc.db` first.
+- Standard: regenerate the site in the builder. For an existing database, run the relevant `standard/migrations/migrate-v*.sql` files in order (`v2`, `v5`, `v6`, `v7`, `v8`; v8 adds members-can-post channels and the one-ticket limit), only the ones newer than your deployment. Back up first.
 
 ## Feedback and reporting problems
 
 This is a spare-time project. Replies are not guaranteed, but every report is read.
 
-- **Feedback, questions, test results:** open a post in the repository's **Discussions** tab, or an **Issue** for a bug. These are public, so never post passwords, community addresses, invite codes or personal details.
-- **Security problems:** please **do not post them publicly**. Use the **Report a vulnerability** button under the repository's **Security** tab. Reports there are private. Please include what you did, what you expected, and what happened instead.
-
----
+- Feedback, questions, test results: open a post in the repository's **Discussions** tab, or an **Issue** for a bug. These are public, so never post passwords, community addresses, invite codes or personal details.
+- Security problems: please **do not post them publicly**. Use the **Report a vulnerability** button under the repository's **Security** tab. Reports there are private. Please include what you did, what you expected, and what happened instead.
 
 ## License
 
