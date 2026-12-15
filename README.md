@@ -17,20 +17,33 @@ It was designed as an alternative to chat platforms where messages can end up pu
 
 ---
 
+## Open source. Public. Nobody owns it.
+
+- **Open source.** All of it is in this repository: the builder, both editions, the database rules and the tests. Anyone can read it, check it, run it, change it or share it.
+- **Free for anyone, for any community.** It's released under the [MIT licence](LICENSE): use it, copy it, change it and build on it, free of charge. The only condition is keeping the licence notice with copies.
+- **Nobody controls it.** There's no company behind it, no central server, no account with this project and no off switch. The builder runs in your browser and your community runs on your own hosting. Once you've built it, **it's yours**: this project can't see it, change it or shut it down.
+- **No tracking.** No analytics and no ads. The Lite edition makes no outside requests at all, apart from pictures your staff choose to embed. The Standard edition loads one script from a CDN (see [Known limitations](#known-limitations-and-what-has-not-been-tested)).
+- **Nothing personal needed.** Members join with an invite code, a username and a password. No email, no phone number, no real name.
+
+To be clear about what "nobody owns it" means: nobody owns the *software*. Your community's messages are still readable by its admin and by whoever runs the hosting, because Locked Community Channel is not end-to-end encrypted. See [How privacy works](#how-privacy-works).
+
+---
+
 ## Contents
 
-1. [How it works](#how-it-works)
-2. [Roles and features](#roles-and-features)
-3. [Quick start](#quick-start)
-4. [How privacy works](#how-privacy-works) (images are covered just before Quick start)
-5. [How security works](#how-security-works)
-6. [Why open source does not weaken security](#why-open-source-does-not-weaken-security)
-7. [Verify it yourself](#verify-it-yourself)
-8. [Known limitations and what has not been tested](#known-limitations-and-what-has-not-been-tested)
-9. [Repository layout](#repository-layout)
-10. [Upgrading](#upgrading)
-11. [Feedback and reporting problems](#feedback-and-reporting-problems)
-12. [License](#license)
+1. [Open source. Public. Nobody owns it.](#open-source-public-nobody-owns-it)
+2. [How it works](#how-it-works)
+3. [Roles and features](#roles-and-features)
+4. [Quick start](#quick-start)
+5. [How privacy works](#how-privacy-works) (images are covered just before Quick start)
+6. [How security works](#how-security-works)
+7. [Why open source does not weaken security](#why-open-source-does-not-weaken-security)
+8. [Verify it yourself](#verify-it-yourself)
+9. [Known limitations and what has not been tested](#known-limitations-and-what-has-not-been-tested)
+10. [Repository layout](#repository-layout)
+11. [Upgrading](#upgrading)
+12. [Feedback and reporting problems](#feedback-and-reporting-problems)
+13. [License](#license)
 
 ---
 
@@ -277,4 +290,4 @@ This is a spare-time project. Replies are not guaranteed, but every report is re
 
 ## License
 
-MIT, see `LICENSE`.
+MIT, see [`LICENSE`](LICENSE). In plain terms: anyone may use, copy, change, share and even sell copies of this software, for any purpose, as long as the licence notice stays with it. It comes with no warranty. Nobody owns your community: once you've built it, it runs on your hosting and belongs to you.
